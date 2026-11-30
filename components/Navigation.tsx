@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, MessageSquareText } from 'lucide-react'
 
 export default function Navigation() {
   const pathname = usePathname()
@@ -137,6 +137,20 @@ export default function Navigation() {
         )}
       </AnimatePresence>
     </motion.nav>
+
+    {/* Floating WhatsApp Button */}
+    <motion.a
+      href="https://wa.me/919662474538?text=Hello%20Trimity%20Consultants,%20I%20would%20like%20to%20discuss%20an%20MEPF%20project."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contact Trimity Consultants on WhatsApp"
+      className="fixed bottom-6 left-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl hover:shadow-2xl transition-all cursor-pointer group"
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+    >
+      <MessageSquareText className="w-5 h-5 group-hover:scale-110 transition-transform" />
+      <span className="text-xs sm:text-sm font-semibold pr-1">Chat on WhatsApp</span>
+    </motion.a>
     </>
   )
 }
