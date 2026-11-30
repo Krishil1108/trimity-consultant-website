@@ -117,7 +117,7 @@ const organizationSchema = {
       address: {
         '@type': 'PostalAddress',
         streetAddress:
-          'Yash Anant, 1402-B, Ashram Road, Near Navrangpura Telephone Exchange, Navrangpura',
+          '1402-B, Yash Anant, Ashram Road, Opposite old Reserve Bank of India, Navrangpura',
         addressLocality: 'Ahmedabad',
         addressRegion: 'Gujarat',
         postalCode: '380009',
@@ -125,18 +125,18 @@ const organizationSchema = {
       },
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: '23.0371',
-        longitude: '72.5694',
+        latitude: '23.0334',
+        longitude: '72.5675',
       },
       telephone: '+91 96624 74538',
-      email: 'info@trimity.in',
+      email: 'trimitybackoffice@gmail.com',
       priceRange: '₹₹₹',
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
           opens: '09:30',
-          closes: '19:00',
+          closes: '18:30',
         },
       ],
       areaServed: [

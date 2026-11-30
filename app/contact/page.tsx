@@ -5,6 +5,7 @@ import { Phone, Mail, MapPin, Clock, Globe, Send } from 'lucide-react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import ParticleField from '@/components/ParticleField'
+import WhatsAppIcon from '@/components/WhatsAppIcon'
 import { useState } from 'react'
 
 export default function Contact() {
@@ -252,12 +253,24 @@ export default function Contact() {
               Whether you're starting a new project or need expert consultation, 
               we're here to help transform your vision into reality.
             </p>
-            <a 
-              href="mailto:trimitybackoffice@gmail.com"
-              className="text-primary-600 font-semibold text-lg hover:text-primary-700 transition-colors"
-            >
-              trimitybackoffice@gmail.com
-            </a>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-2">
+              <a 
+                href="mailto:trimitybackoffice@gmail.com"
+                className="text-primary-600 font-semibold text-lg hover:text-primary-700 transition-colors"
+              >
+                trimitybackoffice@gmail.com
+              </a>
+              <span className="hidden sm:inline text-gray-300">|</span>
+              <a
+                href="https://wa.me/919662474538?text=Hello%20Trimity%20Consultants,%20I%20would%20like%20to%20discuss%20an%20MEPF%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-emerald-700 font-semibold text-lg hover:text-emerald-600 transition-colors group"
+              >
+                <WhatsAppIcon variant="badge" className="w-7 h-7 group-hover:scale-110 transition-transform" />
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
             <p className="text-gray-600 mt-4">
               www.trimity.co.in
             </p>

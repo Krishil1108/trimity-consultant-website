@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Mail, Phone, MapPin, Linkedin, Facebook, Instagram, ArrowUp, Sparkles } from 'lucide-react'
+import WhatsAppIcon from '@/components/WhatsAppIcon'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -104,6 +105,15 @@ export default function Footer() {
                       <Phone className="w-4 h-4 text-primary-400" />
                     </div>
                     <span>+91 96624 74538</span>
+                  </a>
+                  <a
+                    href="https://wa.me/919662474538?text=Hello%20Trimity%20Consultants,%20I%20would%20like%20to%20discuss%20an%20MEPF%20project."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-gray-400 hover:text-emerald-400 transition-colors text-sm group"
+                  >
+                    <WhatsAppIcon variant="badge" className="w-8 h-8 flex-shrink-0 group-hover:scale-105 transition-transform" />
+                    <span>Chat on WhatsApp</span>
                   </a>
                   <a href="mailto:trimitybackoffice@gmail.com" className="flex items-center gap-3 text-gray-400 hover:text-primary-400 transition-colors text-sm group">
                     <div className="w-8 h-8 rounded-lg bg-primary-500/10 flex items-center justify-center group-hover:bg-primary-500/20 transition-colors flex-shrink-0">
@@ -211,6 +221,19 @@ export default function Footer() {
               </div>
               
               <div className="flex items-center gap-4">
+                {/* WhatsApp Link */}
+                <motion.a
+                  href="https://wa.me/919662474538?text=Hello%20Trimity%20Consultants,%20I%20would%20like%20to%20discuss%20an%20MEPF%20project."
+                  aria-label="WhatsApp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center transition-all"
+                  whileHover={{ scale: 1.15, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <WhatsAppIcon variant="badge" className="w-9 h-9" />
+                </motion.a>
+
                 {/* Social Links */}
                 {socialLinks.map((social, idx) => (
                   <motion.a

@@ -2,9 +2,10 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, Clock, Calendar, User, Share2, CheckCircle2, ShieldCheck, ArrowRight, MessageSquareText } from 'lucide-react'
+import { ArrowLeft, Clock, Calendar, User, Share2, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import WhatsAppIcon from '@/components/WhatsAppIcon'
 import { BLOGS, BlogPost } from '@/data/blogs'
 
 interface Props {
@@ -263,7 +264,7 @@ export default async function BlogPostPage({ params }: Props) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow transition-all cursor-pointer"
                   >
-                    <MessageSquareText className="w-4 h-4" />
+                    <WhatsAppIcon variant="glyph" className="w-4 h-4" />
                     <span>Discuss on WhatsApp</span>
                   </a>
                 </div>
@@ -308,7 +309,7 @@ export default async function BlogPostPage({ params }: Props) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/30 transition-all cursor-pointer"
               >
-                <MessageSquareText className="w-4 h-4" />
+                <WhatsAppIcon variant="glyph" className="w-4 h-4" />
                 <span>Chat on WhatsApp</span>
               </a>
             </div>
