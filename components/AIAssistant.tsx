@@ -2,19 +2,21 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Send, Sparkles, RotateCcw, MapPin, Building2, PhoneCall, FileText } from 'lucide-react'
+import { X, Send, Sparkles, RotateCcw, MapPin, Building2, PhoneCall, FileText, MessageSquareText } from 'lucide-react'
 
 const KB: Record<string, string> = {
   '📍 Head Office Address': "Trimity's **Head Office** is located at:\n\n📍 **Yash Anant, 1402-B, Ashram Road, Near Navrangpura Telephone Exchange, Navrangpura, Ahmedabad, Gujarat 380009, India**.\n\n📞 Phone: **+91 96624 74538**\n✉️ Email: **info@trimity.in**",
   '⚡ What services do you offer?': "Trimity provides end-to-end **MEPF** engineering & consulting:\n\n• **HVAC Design** (Chilled water plants, VRV/VRF, cleanroom ventilation)\n• **Electrical & Low Voltage** (Substations, Solar PV, CCTV, BMS)\n• **Plumbing & PHE** (Water supply, Drainage, STP/ETP recycling)\n• **Fire Fighting & Life Safety** (Sprinklers, Hydrants, Smoke extraction)\n• **BIM & 3D Coordination** (Revit 3D clash detection & BOQs)",
   '🏆 Experience & Projects': "With **18+ years** of excellence, Trimity has delivered **700+ landmark projects** across India (650+) and Africa (15+ international projects) spanning healthcare, hospitality, residential towers, commercial IT parks, and industrial factories.",
   '📄 Get RFP Quote': "Project consultancy fees depend on scope, built-up area, and required MEPF modules. Please submit your project details via our **Vendor & RFP** page or call our senior engineers directly at **+91 96624 74538**.",
+  '🏡 Bungalow Plumbing Guide': "Our Founder **Ketul Lathia** published a comprehensive guide: **'Plumbing in Bungalow Projects: What Is Worth Knowing Before You Build'**. Key principles include keeping systems simple, zero daily valve operation, water-source design, and early structural coordination. Visit our **Blogs** page to read it!",
 }
 
 const QUICK_SUGGESTIONS = [
   '📍 Head Office Address',
   '⚡ What services do you offer?',
   '🏆 Experience & Projects',
+  '🏡 Bungalow Plumbing Guide',
   '📄 Get RFP Quote',
 ]
 
@@ -77,33 +79,72 @@ export default function AIAssistant() {
 
   return (
     <>
-      {/* Floating Trigger Button */}
-      <div className="fixed bottom-6 right-6 z-50">
-        <button
-          onClick={() => setOpen(o => !o)}
-          aria-label="Trimity AI Assistant"
-          className="relative w-14 h-14 rounded-full bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 text-white shadow-2xl flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 border border-white/20"
-        >
-          <AnimatePresence mode="wait">
-            {open ? (
-              <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
-                <X className="w-6 h-6" />
-              </motion.span>
-            ) : (
-              <motion.span key="ai" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} transition={{ duration: 0.2 }}>
-                <Sparkles className="w-6 h-6 animate-pulse" />
-              </motion.span>
-            )}
-          </AnimatePresence>
-          
-          {/* Active online pulse ring */}
+      {/* Floating Action Buttons Container (Bottom-Right) */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-none">
+        {/* WhatsApp Button (Shifted over blue icon) */}
+        <AnimatePresence>
           {!open && (
-            <span className="absolute -top-1 -right-1 flex h-4 w-4">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-slate-900"></span>
-            </span>
+            <motion.a
+              href="https://wa.me/919662474538?text=Hello%20Trimity%20Consultants,%20I%20would%20like%20to%20discuss%20an%20MEPF%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Contact Trimity Consultants on WhatsApp"
+              initial={{ opacity: 0, y: 12, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.9 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl hover:shadow-2xl transition-all cursor-pointer group border border-emerald-400/30"
+            >
+              <MessageSquareText className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform" />
+              <span className="text-xs sm:text-sm font-semibold pr-0.5">Chat on WhatsApp</span>
+            </motion.a>
           )}
-        </button>
+        </AnimatePresence>
+
+        {/* AI Assistant Blue Button with Hover Tooltip */}
+        <div className="relative pointer-events-auto group">
+          {/* Tooltip / Hover Callout Message */}
+          {!open && (
+            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-200 transform translate-x-2 group-hover:translate-x-0 whitespace-nowrap z-50">
+              <div className="bg-slate-900/95 text-white text-xs px-3.5 py-2 rounded-xl shadow-2xl border border-sky-500/40 backdrop-blur-md flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
+                <span>
+                  Hi! I am <strong className="text-sky-300 font-semibold">Trimity Assistant</strong> — Ask me anything!
+                </span>
+                {/* Arrow pointing right towards the blue dot */}
+                <div className="absolute left-full top-1/2 -translate-y-1/2 -ml-1 border-4 border-transparent border-l-slate-900" />
+              </div>
+            </div>
+          )}
+
+          <button
+            onClick={() => setOpen(o => !o)}
+            aria-label="Trimity AI Assistant"
+            title="Hi! I am Trimity Assistant - Click to chat"
+            className="relative w-14 h-14 rounded-full bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 text-white shadow-2xl flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 border border-white/20"
+          >
+            <AnimatePresence mode="wait">
+              {open ? (
+                <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <X className="w-6 h-6" />
+                </motion.span>
+              ) : (
+                <motion.span key="ai" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <Sparkles className="w-6 h-6 animate-pulse" />
+                </motion.span>
+              )}
+            </AnimatePresence>
+            
+            {/* Active online pulse ring / Blue dot indicator */}
+            {!open && (
+              <span className="absolute -top-1 -right-1 flex h-4 w-4" title="Trimity AI Assistant is Online">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-slate-900"></span>
+              </span>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Chat Window Drawer */}

@@ -7,11 +7,77 @@ import AIAssistant from '@/components/AIAssistant'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Trimity Consultants - Engineering Excellence Since 2019',
-  description: 'Comprehensive MEPF consulting services including Plumbing, HVAC, Electrical, and Fire Fighting systems across India.',
-  keywords: 'engineering consultants, MEPF, plumbing, HVAC, electrical, fire fighting, Ahmedabad',
+  metadataBase: new URL('https://www.trimity.co.in'),
+  title: {
+    default: 'Trimity Consultants | MEPF Engineering Consultants Ahmedabad',
+    template: '%s | Trimity Consultants',
+  },
+  description:
+    'Trimity Consultants is a premier MEPF engineering consultancy based in Ahmedabad, Gujarat, India, led by Ketul Lathia. Specializing in high-performance Plumbing, HVAC, Electrical, Fire Fighting design, and BIM coordination for bungalows, high-rises, and industrial projects.',
+  keywords: [
+    'Trimity Consultants',
+    'Trimity',
+    'Trimity MEPF',
+    'Trimity Consultants Ahmedabad',
+    'Ketul Lathia',
+    'MEPF consultants Ahmedabad',
+    'Plumbing consultants Gujarat',
+    'HVAC design consultants India',
+    'Electrical engineering consultants',
+    'Fire fighting design consultants',
+    'BIM MEPF coordination',
+    'Bungalow plumbing design',
+  ],
+  authors: [{ name: 'Ketul Lathia, Trimity Consultants' }],
+  creator: 'Trimity Consultants',
+  publisher: 'Trimity Consultants',
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: true,
+  },
   icons: {
     icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+    apple: '/favicon.svg',
+  },
+  alternates: {
+    canonical: 'https://www.trimity.co.in',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: 'https://www.trimity.co.in',
+    siteName: 'Trimity Consultants',
+    title: 'Trimity Consultants | MEPF Engineering Consultants Ahmedabad',
+    description:
+      'Leading MEPF engineering consultancy in Ahmedabad, Gujarat. 18+ years of engineering excellence, 700+ projects delivered across India and Africa.',
+    images: [
+      {
+        url: 'https://www.trimity.co.in/logo-thumb.png',
+        width: 1200,
+        height: 630,
+        alt: 'Trimity Consultants Logo and Brand',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Trimity Consultants | MEPF Engineering Consultants',
+    description:
+      'Premier MEPF engineering consultancy in Ahmedabad, Gujarat, India. Plumbing, HVAC, Electrical, and Fire Fighting design.',
+    images: ['https://www.trimity.co.in/logo-thumb.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 }
 
@@ -21,6 +87,94 @@ export const viewport = {
   maximumScale: 5,
 }
 
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Organization', 'ProfessionalService', 'LocalBusiness'],
+      '@id': 'https://www.trimity.co.in/#organization',
+      name: 'Trimity Consultants',
+      legalName: 'Trimity Consultants',
+      alternateName: [
+        'Trimity',
+        'Trimity MEPF',
+        'Trimity Consultants Ahmedabad',
+        'Trimity MEP Engineering Consultants',
+      ],
+      description:
+        'Trimity Consultants is a premier Indian MEPF engineering consultancy firm in Ahmedabad, Gujarat, founded by Ketul Lathia. It provides comprehensive Plumbing, HVAC, Electrical, and Fire Fighting system design for residential bungalows, commercial buildings, healthcare, and industrial complexes across India and Africa.',
+      disambiguatingDescription:
+        'Trimity Consultants (Trimity, not Trinity) is an MEPF engineering consulting firm founded in Ahmedabad, Gujarat, India by Ketul Lathia in 2019, specializing in building MEPF services design.',
+      url: 'https://www.trimity.co.in',
+      logo: 'https://www.trimity.co.in/logo-thumb.png',
+      image: 'https://www.trimity.co.in/logo-thumb.png',
+      foundingDate: '2019',
+      founder: {
+        '@type': 'Person',
+        name: 'Ketul Lathia',
+        jobTitle: 'Founder & Principal MEPF Consultant',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress:
+          'Yash Anant, 1402-B, Ashram Road, Near Navrangpura Telephone Exchange, Navrangpura',
+        addressLocality: 'Ahmedabad',
+        addressRegion: 'Gujarat',
+        postalCode: '380009',
+        addressCountry: 'IN',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: '23.0371',
+        longitude: '72.5694',
+      },
+      telephone: '+91 96624 74538',
+      email: 'info@trimity.in',
+      priceRange: '₹₹₹',
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          opens: '09:30',
+          closes: '19:00',
+        },
+      ],
+      areaServed: [
+        { '@type': 'Country', name: 'India' },
+        { '@type': 'Country', name: 'Kenya' },
+        { '@type': 'Country', name: 'Uganda' },
+        { '@type': 'Country', name: 'Tanzania' },
+      ],
+      sameAs: [
+        'https://www.facebook.com/share/14aiejY2HNK/',
+        'https://www.instagram.com/trimity_consultants',
+      ],
+      knowsAbout: [
+        'MEPF Consulting',
+        'Plumbing Engineering Design',
+        'HVAC Engineering',
+        'Electrical Substations & Low Voltage Design',
+        'Fire Fighting & Life Safety Design',
+        'BIM & Revit 3D Coordination',
+        'Bungalow Plumbing Architecture',
+        'Green Building IGBC Standards',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.trimity.co.in/#website',
+      url: 'https://www.trimity.co.in',
+      name: 'Trimity Consultants',
+      description:
+        'Official website of Trimity Consultants - Premier MEPF Engineering Consultancy in Ahmedabad, Gujarat, India.',
+      publisher: {
+        '@id': 'https://www.trimity.co.in/#organization',
+      },
+      inLanguage: 'en-IN',
+    },
+  ],
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -28,6 +182,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+      </head>
       <body className={inter.className}>
         {children}
         <AIAssistant />

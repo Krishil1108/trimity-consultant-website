@@ -1,8 +1,9 @@
 'use client'
 
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import { Building2, ArrowRight, Zap, Droplets, Wind, Flame, ChevronUp } from 'lucide-react'
+import { Building2, ArrowRight, Zap, Droplets, Wind, Flame, ChevronUp, BookOpen, Clock, Calendar, Sparkles } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useRef, useState, useEffect } from 'react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
@@ -762,6 +763,112 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Featured Engineering Insight / Blog Spotlight */}
+      <section className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-900 text-white overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.15),transparent_60%)] pointer-events-none" />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 text-xs font-semibold mb-3">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Featured Engineering Publication</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
+                Insights from the Drawing Board
+              </h2>
+              <p className="text-slate-400 text-xs sm:text-sm md:text-base mt-2 max-w-xl">
+                Practical engineering guidance, site coordination rules, and system advice from Trimity Consultants founder Ketul Lathia.
+              </p>
+            </div>
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 text-xs sm:text-sm font-semibold transition-colors group"
+            >
+              <span>Explore All Insights</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          {/* Spotlight Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="bg-slate-950/80 rounded-2xl sm:rounded-3xl border border-slate-800 overflow-hidden shadow-2xl hover:border-sky-500/40 transition-all duration-300"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+              <div className="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] lg:min-h-full">
+                <Image
+                  src="/projects/bungalows.jpg"
+                  alt="Plumbing in Bungalow Projects"
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex items-end p-5">
+                  <span className="px-3 py-1 rounded-full bg-sky-600/90 text-white text-xs font-bold tracking-wide uppercase">
+                    Plumbing & PHE Design
+                  </span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 p-6 sm:p-8 md:p-10 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3 text-xs text-slate-400 mb-3">
+                    <span className="flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5 text-sky-400" />
+                      November 2026
+                    </span>
+                    <span>•</span>
+                    <span className="flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 text-sky-400" />
+                      4 min read
+                    </span>
+                    <span>•</span>
+                    <span className="text-emerald-400 font-medium">8 Core Principles</span>
+                  </div>
+
+                  <Link href="/blogs/plumbing-in-bungalow-projects" className="group/head block">
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white group-hover/head:text-sky-400 transition-colors mb-3 leading-snug">
+                      Plumbing in Bungalow Projects: What Is Worth Knowing Before You Build
+                    </h3>
+                  </Link>
+
+                  <p className="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
+                    Building a bungalow is the dream of a lifetime. Elevation and interiors get attention, but the hidden system working 24/7 inside walls is plumbing. Correcting mistakes after concrete is costly. Discover 8 critical design rules.
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="relative w-9 h-9 rounded-full overflow-hidden bg-slate-800 border border-slate-700">
+                      <Image
+                        src="/projects/founder.jpg"
+                        alt="Ketul Lathia"
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <p className="text-white text-xs sm:text-sm font-semibold">Ketul Lathia</p>
+                      <p className="text-slate-400 text-[11px]">Founder, Trimity Consultants</p>
+                    </div>
+                  </div>
+
+                  <Link
+                    href="/blogs/plumbing-in-bungalow-projects"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-sky-600/30 transition-all cursor-pointer"
+                  >
+                    <span>Read Article</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Location Section */}
       <section className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
         {/* Animated grid background */}
@@ -884,7 +991,7 @@ export default function Home() {
             whileHover={{ scale: 1.1, boxShadow: '0 10px 30px rgba(59,130,246,0.4)' }}
             whileTap={{ scale: 0.9 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-8 right-6 z-50 w-12 h-12 rounded-full bg-gradient-to-br from-primary-500 to-blue-600 text-white shadow-xl flex items-center justify-center"
+            className="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-full bg-slate-800/80 hover:bg-slate-900 text-white backdrop-blur shadow-lg flex items-center justify-center transition-all cursor-pointer"
             aria-label="Scroll to top"
           >
             <ChevronUp className="w-6 h-6" />
