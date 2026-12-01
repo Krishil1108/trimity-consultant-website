@@ -1,7 +1,7 @@
 'use client'
 
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import { Building2, ArrowRight, Zap, Droplets, Wind, Flame, ChevronUp, BookOpen, Clock, Calendar, Sparkles } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Building2, ArrowRight, Zap, Flame, ChevronUp, Clock, Calendar, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRef, useState, useEffect } from 'react'
@@ -9,88 +9,19 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import UnifiedBackground from '@/components/UnifiedBackground'
 import MouseParallax from '@/components/MouseParallax'
+import XRayHero from '@/components/XRayHero'
 import XRayRevealer from '@/components/XRayRevealer'
 import BuildingElevator from '@/components/BuildingElevator'
 
-// Animated count-up component
-function AnimatedCounter({ target, suffix = '' }: { target: number; suffix?: string }) {
-  const [count, setCount] = useState(0)
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        let start = 0
-        const step = Math.max(1, Math.ceil(target / 60))
-        const timer = setInterval(() => {
-          start += step
-          if (start >= target) { setCount(target); clearInterval(timer) }
-          else { setCount(start) }
-        }, 25)
-        observer.disconnect()
-      }
-    }, { threshold: 0.5 })
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [target])
-  return <div ref={ref}>{count}{suffix}</div>
-}
-
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll()
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%'])
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [showScrollTop, setShowScrollTop] = useState(false)
-  const cyclingServices = ['MEPF Design', 'Plumbing Systems', 'Fire Safety', 'HVAC Solutions', 'Electrical Design']
-  const [activeService, setActiveService] = useState(0)
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY })
-    }
-    window.addEventListener('mousemove', handleMouseMove)
-    return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [])
-
-  useEffect(() => {
-    const interval = setInterval(() => setActiveService(i => (i + 1) % cyclingServices.length), 2500)
-    return () => clearInterval(interval)
-  }, [])
 
   useEffect(() => {
     const handleScroll = () => setShowScrollTop(window.scrollY > 500)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-  const services = [
-    { 
-      icon: <Wind className="w-12 h-12" />, 
-      title: "HVAC Systems", 
-      description: "Complete heating, ventilation, and air conditioning solutions",
-      color: "from-green-400 to-emerald-500" 
-    },
-    { 
-      icon: <Zap className="w-12 h-12" />, 
-      title: "Electrical Design", 
-      description: "Comprehensive electrical and low voltage consulting",
-      color: "from-yellow-400 to-orange-500" 
-    },
-    { 
-      icon: <Droplets className="w-12 h-12" />, 
-      title: "Plumbing Solutions", 
-      description: "Expert water supply and sewage management systems",
-      color: "from-blue-400 to-cyan-500" 
-    },
-    { 
-      icon: <Flame className="w-12 h-12" />, 
-      title: "Fire Safety", 
-      description: "Advanced fire fighting and detection systems",
-      color: "from-red-400 to-pink-500" 
-    }
-  ]
 
   return (
     <main ref={containerRef} className="min-h-screen bg-white overflow-x-hidden relative">
@@ -98,221 +29,7 @@ export default function Home() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Animated Background */}
-        <div className="absolute inset-0 w-full h-full">
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-primary-50"
-            animate={{
-              background: [
-                'linear-gradient(to bottom right, rgb(239, 246, 255), rgb(255, 255, 255), rgb(239, 246, 255))',
-                'linear-gradient(to bottom right, rgb(219, 234, 254), rgb(255, 255, 255), rgb(219, 234, 254))',
-                'linear-gradient(to bottom right, rgb(239, 246, 255), rgb(255, 255, 255), rgb(239, 246, 255))'
-              ]
-            }}
-            transition={{ duration: 10, repeat: Infinity }}
-          />
-        </div>
-
-        {/* Content Overlay */}
-        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 md:pt-32 pb-12 sm:pb-16 md:pb-20">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <MouseParallax strength={15}>
-                <motion.h1 
-                  className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 mb-4 sm:mb-6"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  Welcome to{' '}
-                  <motion.span 
-                    className="bg-gradient-to-r from-primary-600 via-primary-700 to-primary-800 bg-clip-text text-transparent block sm:inline"
-                    animate={{
-                      backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
-                    }}
-                    transition={{ duration: 5, repeat: Infinity }}
-                    style={{ backgroundSize: '200% auto' }}
-                  >
-                    Trimity Consultants
-                  </motion.span>
-                </motion.h1>
-              </MouseParallax>
-
-              <motion.div
-                className="mb-6 sm:mb-8"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-              >
-                <p className="text-base sm:text-lg md:text-xl text-gray-600 leading-relaxed text-left sm:text-justify mb-3">
-                  Since 2019, we've been your one-stop destination for comprehensive engineering solutions. 
-                  At Trimity, we bridge the coordination gap between Information to Practical solution.
-                </p>
-                <div className="flex items-center gap-3 text-base sm:text-lg font-semibold text-gray-700">
-                  <span>Experts in</span>
-                  <span className="relative inline-block overflow-hidden h-8">
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={activeService}
-                        initial={{ y: 30, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: -30, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: 'easeOut' }}
-                        className="absolute whitespace-nowrap px-3 py-0.5 rounded-full bg-gradient-to-r from-primary-500 to-blue-600 text-white text-sm sm:text-base shadow-md"
-                      >
-                        {cyclingServices[activeService]}
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>
-                </div>
-              </motion.div>
-
-              <motion.div 
-                className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
-              >
-                <Link href="/services" className="w-full sm:w-auto">
-                  <motion.div
-                    whileHover={{ 
-                      scale: 1.05, 
-                      boxShadow: "0 20px 40px rgba(59, 130, 246, 0.3)",
-                    }}
-                    whileTap={{ scale: 0.95 }}
-                    className="relative px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-xl font-semibold flex items-center justify-center space-x-2 shadow-lg cursor-pointer overflow-hidden group text-sm sm:text-base"
-                  >
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-primary-700 to-primary-800"
-                      initial={{ x: '-100%' }}
-                      whileHover={{ x: 0 }}
-                      transition={{ duration: 0.3 }}
-                    />
-                    <span className="relative z-10">Explore Services</span>
-                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 relative z-10 group-hover:translate-x-1 transition-transform" />
-                  </motion.div>
-                </Link>
-                <Link href="/contact" className="w-full sm:w-auto">
-                  <motion.div
-                    whileHover={{ 
-                      scale: 1.05,
-                      borderColor: "rgb(37, 99, 235)",
-                      backgroundColor: "rgba(59, 130, 246, 0.1)"
-                    }}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-6 sm:px-8 py-3 sm:py-4 border-2 border-primary-600 text-primary-600 rounded-xl font-semibold transition-all cursor-pointer text-center text-sm sm:text-base"
-                  >
-                    Contact Us
-                  </motion.div>
-                </Link>
-              </motion.div>
-
-              {/* Service Cards Row */}
-              <motion.div 
-                className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 }}
-              >
-                {services.map((service, idx) => (
-                  <motion.div
-                    key={idx}
-                    whileHover={{ scale: 1.05, y: -5 }}
-                    transition={{ duration: 0.3 }}
-                    className={`p-4 rounded-xl bg-gradient-to-br ${service.color} text-white shadow-lg cursor-pointer group`}
-                  >
-                    <motion.div 
-                      className="w-10 h-10 sm:w-12 sm:h-12 mb-3 mx-auto bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm"
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      {service.icon}
-                    </motion.div>
-                    <h3 className="text-sm sm:text-base font-bold text-center mb-1">{service.title}</h3>
-                    <p className="text-xs text-white/90 text-center line-clamp-2">{service.description}</p>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </motion.div>
-
-            {/* Right Side - 3D Interactive Content */}
-            <motion.div
-              initial={{ opacity: 0, x: 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative hidden md:flex items-center justify-center"
-            >
-              {/* Animated Stats Cards */}
-              <div className="relative w-full h-[500px] flex items-center justify-center">
-                {/* Center rotating element */}
-                <motion.div
-                  className="absolute w-64 h-64 rounded-full bg-gradient-to-br from-primary-400/20 to-primary-600/20 backdrop-blur-sm"
-                  animate={{ 
-                    rotate: 360,
-                    scale: [1, 1.1, 1]
-                  }}
-                  transition={{ 
-                    rotate: { duration: 20, repeat: Infinity, ease: "linear" },
-                    scale: { duration: 4, repeat: Infinity }
-                  }}
-                />
-
-                {/* Floating stat cards — 3D tilt on hover */}
-                {[
-                  { pos: 'absolute top-0 right-0', val: 700, sfx: '+', label: 'Projects', delay: 0, dy: [0,-20,0] },
-                  { pos: 'absolute bottom-0 right-20', val: 18, sfx: '+', label: 'Years', delay: 0.5, dy: [0,20,0] },
-                  { pos: 'absolute top-20 left-0', val: 50, sfx: '+', label: 'Satisfied Clients', delay: 1, dy: [0,-15,0] },
-                  { pos: 'absolute bottom-20 left-10', val: 100, sfx: '%', label: 'Quality', delay: 1.5, dy: [0,15,0] },
-                ].map((card, i) => (
-                  <motion.div
-                    key={i}
-                    className={`${card.pos} bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-primary-100 cursor-default`}
-                    animate={{ y: card.dy }}
-                    transition={{ duration: 4, repeat: Infinity, delay: card.delay }}
-                    whileHover={{ scale: 1.12, rotateX: 6, rotateY: -6, boxShadow: '0 25px 50px rgba(59,130,246,0.35)' }}
-                    style={{ transformStyle: 'preserve-3d' }}
-                  >
-                    <div className="text-4xl font-bold text-primary-600 mb-1"><AnimatedCounter target={card.val} suffix={card.sfx} /></div>
-                    <div className="text-sm text-gray-600">{card.label}</div>
-                  </motion.div>
-                ))}
-
-                {/* Connecting lines animation */}
-                <svg className="absolute inset-0 w-full h-full" style={{ zIndex: -1 }}>
-                  <motion.circle
-                    cx="50%"
-                    cy="50%"
-                    r="100"
-                    stroke="rgba(59, 130, 246, 0.2)"
-                    strokeWidth="2"
-                    fill="none"
-                    strokeDasharray="4 4"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-                  />
-                  <motion.circle
-                    cx="50%"
-                    cy="50%"
-                    r="150"
-                    stroke="rgba(59, 130, 246, 0.1)"
-                    strokeWidth="2"
-                    fill="none"
-                    strokeDasharray="4 4"
-                    animate={{ rotate: -360 }}
-                    transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                  />
-                </svg>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-        </div>
-      </section>
+      <XRayHero />
 
       {/* AI-Powered Marquee Strip */}
       <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-primary-900 to-slate-900 py-3 border-y border-primary-700/30">
