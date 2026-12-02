@@ -1,0 +1,392 @@
+.wrap {
+  padding-bottom: 0;
+}
+
+.hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 52px 20px 32px;
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--svc-brand-blue);
+  margin-bottom: 10px;
+}
+
+.h1 {
+  font-family: var(--svc-font-display);
+  font-size: clamp(44px, 6.2vw, 78px);
+  line-height: 0.96;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--svc-brand-navy);
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.55;
+  color: var(--svc-ink-muted);
+  max-width: 58ch;
+  margin: 0;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.simCard {
+  background: var(--svc-surface);
+  border: 1px solid var(--svc-border);
+  padding: 20px;
+}
+
+.sliderDock {
+  background: var(--svc-surface);
+  border-bottom: 1px solid var(--svc-border);
+  padding: 12px 0 16px;
+  margin-bottom: 20px;
+}
+
+.sliderHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.timeReadout {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.timeDigits {
+  font-family: var(--svc-font-display);
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--svc-brand-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeBand {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--svc-ink-muted);
+}
+
+.playBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--svc-brand-navy);
+  background: var(--svc-brand-navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.playBtn:focus-visible {
+  outline: 3px solid var(--svc-focus);
+  outline-offset: 2px;
+}
+
+.rangeTrackWrap {
+  position: relative;
+}
+
+.rangeInput {
+  width: 100%;
+  height: 10px;
+  appearance: none;
+  background: var(--svc-paper-alt);
+  border: 1px solid var(--svc-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.rangeInput::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--svc-brand-navy);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(13, 27, 51, 0.3);
+  cursor: grab;
+}
+
+.rangeInput::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--svc-brand-navy);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(13, 27, 51, 0.3);
+  cursor: grab;
+}
+
+.rangeInput:focus-visible {
+  outline: 3px solid var(--svc-focus);
+  outline-offset: 4px;
+}
+
+.ticksRow {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--svc-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.simGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.elevSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--svc-border);
+}
+
+.metersStack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meterRow {
+  border: 1px solid var(--svc-border);
+  padding: 12px 14px;
+  background: var(--svc-paper);
+}
+
+.meterTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.meterName {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--svc-ink);
+}
+
+.meterVal {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--svc-ink-muted);
+}
+
+.meterBarBg {
+  height: 8px;
+  background: #dde6f0;
+  overflow: hidden;
+}
+
+.meterBarFill {
+  height: 100%;
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
+.armedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a9211e;
+}
+
+.captionBox {
+  margin-top: 18px;
+  border-left: 4px solid var(--svc-brand-navy);
+  background: var(--svc-paper);
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--svc-ink);
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.serviceCard {
+  border: 1px solid var(--svc-border);
+  border-top: 4px solid var(--card-accent);
+  background: var(--svc-surface);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.serviceCardActive {
+  box-shadow: 0 0 0 2px var(--card-accent);
+}
+
+.cardHeaderBtn {
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.cardHeaderBtn:focus-visible {
+  outline: 3px solid var(--svc-focus);
+  outline-offset: -3px;
+}
+
+.cardNum {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--card-accent);
+  margin-bottom: 4px;
+}
+
+.cardTitle {
+  font-family: var(--svc-font-display);
+  font-size: 26px;
+  line-height: 1.08;
+  font-weight: 700;
+  color: var(--svc-ink);
+  margin: 0 0 2px;
+}
+
+.cardSub {
+  font-size: 13px;
+  color: var(--svc-ink-muted);
+  margin: 0;
+}
+
+.peakTag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--card-accent);
+}
+
+.cardBody {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--svc-paper-alt);
+}
+
+.cardBodyHidden {
+  height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  border-top: 0;
+}
+
+.cardDesc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--svc-ink-muted);
+  margin: 14px 0;
+}
+
+.keyList {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.keyItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--svc-ink);
+}
+
+.cardLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--svc-brand-blue);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.cardLink:focus-visible {
+  outline: 3px solid var(--svc-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meterBarFill {
+    transition: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero {
+    padding: 32px 16px 20px;
+  }
+
+  .container {
+    padding: 0 16px 48px;
+  }
+
+  .simCard {
+    padding: 14px;
+  }
+
+  .sliderDock {
+    position: sticky;
+    top: 64px;
+    z-index: 15;
+    padding: 10px 12px 12px;
+    margin: -14px -14px 16px;
+  }
+
+  .simGrid,
+  .cardsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

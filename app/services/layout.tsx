@@ -1,4 +1,19 @@
 import { Metadata } from 'next'
+import { Barlow_Condensed, Plus_Jakarta_Sans } from 'next/font/google'
+
+const displayFont = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-svc-display',
+  display: 'swap',
+})
+
+const sansFont = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-svc-sans',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'MEPF Engineering Services | HVAC, Plumbing, Electrical & Fire Fighting',
@@ -10,5 +25,9 @@ export const metadata: Metadata = {
 }
 
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return (
+    <div className={`${displayFont.variable} ${sansFont.variable}`}>
+      {children}
+    </div>
+  )
 }

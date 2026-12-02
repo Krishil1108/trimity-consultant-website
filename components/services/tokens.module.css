@@ -1,0 +1,36 @@
+/* Scoped design tokens for /services options (imported exclusively by services components) */
+.svcRoot {
+  /* Discipline accent palette */
+  --svc-hvac: #2f7fd1;
+  --svc-electrical: #e8a317;
+  --svc-plumbing: #159a7a;
+  --svc-fire: #d93a36;
+
+  /* Architectural drafting & Trimity brand neutrals (derived from Trimity logo + primary blue) */
+  --svc-brand-navy: #0d1b33;
+  --svc-brand-blue: #05699f;
+  --svc-ink: #0f1c30;
+  --svc-ink-muted: #42536b;
+  --svc-paper: #f7f9fc;
+  --svc-paper-alt: #edf2f8;
+  --svc-surface: #ffffff;
+  --svc-border: #d4dfec;
+  --svc-border-strong: #9db2cb;
+
+  /* Font stacks loaded via app/services/layout.tsx */
+  --svc-font-display: var(--font-svc-display), ui-sans-serif, system-ui, sans-serif;
+  --svc-font-sans: var(--font-svc-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii & focus */
+  --svc-radius-sm: 6px;
+  --svc-radius-md: 12px;
+  --svc-focus: #d58a12;
+
+  font-family: var(--svc-font-sans);
+  color: var(--svc-ink);
+  background-color: var(--svc-paper);
+}
+
+.svcDisplay {
+  font-family: var(--svc-font-display);
+}
