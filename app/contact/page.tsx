@@ -6,6 +6,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import ParticleField from '@/components/ParticleField'
 import WhatsAppIcon from '@/components/WhatsAppIcon'
+import { FacebookIcon, InstagramIcon, LinkedInIcon } from '@/components/SocialIcons'
 import { useState } from 'react'
 
 export default function Contact() {
@@ -274,6 +275,43 @@ export default function Contact() {
             <p className="text-gray-600 mt-4">
               www.trimity.co.in
             </p>
+            <div className="flex items-center justify-center gap-4 mt-6">
+              <a
+                href="https://wa.me/919662474538?text=Hello%20Trimity%20Consultants,%20I%20would%20like%20to%20discuss%20an%20MEPF%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="hover:scale-110 transition-transform"
+              >
+                <WhatsAppIcon variant="badge" className="w-9 h-9" />
+              </a>
+              <a
+                href="https://www.facebook.com/share/14aiejY2HNK/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="hover:scale-110 transition-transform"
+              >
+                <FacebookIcon className="w-9 h-9" />
+              </a>
+              <a
+                href="https://www.instagram.com/trimity_consultants?utm_source=qr&igsh=MW53MWw4bjMwdjBkdw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="hover:scale-110 transition-transform"
+              >
+                <InstagramIcon className="w-9 h-9" />
+              </a>
+              <a
+                href="#"
+                onClick={e => e.preventDefault()}
+                aria-label="LinkedIn"
+                className="hover:scale-110 transition-transform cursor-pointer"
+              >
+                <LinkedInIcon className="w-9 h-9" />
+              </a>
+            </div>
           </motion.div>
         </div>
       </section>

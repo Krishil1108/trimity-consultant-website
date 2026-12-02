@@ -2,8 +2,9 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Mail, Phone, MapPin, Linkedin, Facebook, Instagram, ArrowUp, Sparkles } from 'lucide-react'
+import { Mail, Phone, MapPin, ArrowUp, Sparkles } from 'lucide-react'
 import WhatsAppIcon from '@/components/WhatsAppIcon'
+import { FacebookIcon, InstagramIcon, LinkedInIcon } from '@/components/SocialIcons'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -28,9 +29,9 @@ export default function Footer() {
   }
 
   const socialLinks = [
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
-    { icon: Facebook, href: 'https://www.facebook.com/share/14aiejY2HNK/', label: 'Facebook' },
-    { icon: Instagram, href: 'https://www.instagram.com/trimity_consultants?utm_source=qr&igsh=MW53MWw4bjMwdjBkdw==', label: 'Instagram' },
+    { icon: LinkedInIcon, href: '#', label: 'LinkedIn' },
+    { icon: FacebookIcon, href: 'https://www.facebook.com/share/14aiejY2HNK/', label: 'Facebook' },
+    { icon: InstagramIcon, href: 'https://www.instagram.com/trimity_consultants?utm_source=qr&igsh=MW53MWw4bjMwdjBkdw==', label: 'Instagram' },
   ]
 
   return (
@@ -240,13 +241,14 @@ export default function Footer() {
                     key={idx}
                     href={social.href}
                     aria-label={social.label}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-gray-800 hover:bg-primary-500 flex items-center justify-center transition-all group"
+                    target={social.href === '#' ? undefined : '_blank'}
+                    rel={social.href === '#' ? undefined : 'noopener noreferrer'}
+                    onClick={social.href === '#' ? e => e.preventDefault() : undefined}
+                    className="flex items-center justify-center transition-all cursor-pointer"
                     whileHover={{ scale: 1.15, y: -2 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <social.icon className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
+                    <social.icon className="w-9 h-9" />
                   </motion.a>
                 ))}
 
