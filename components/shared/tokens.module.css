@@ -1,0 +1,32 @@
+/* Shared scoped design tokens for Trimity Consultants architectural pages */
+.pageRoot {
+  /* Service discipline accents */
+  --t-hvac: #2f7fd1;
+  --t-electrical: #e8a317;
+  --t-plumbing: #159a7a;
+  --t-fire: #d93a36;
+
+  /* Trimity brand & architectural neutral palette */
+  --t-navy: #0d1b33;
+  --t-blue: #05699f;
+  --t-ink: #0f1c30;
+  --t-ink-muted: #42536b;
+  --t-paper: #f7f9fc;
+  --t-paper-alt: #edf2f8;
+  --t-surface: #ffffff;
+  --t-border: #d4dfec;
+  --t-border-strong: #94aac4;
+  --t-focus: #d58a12;
+
+  /* Fonts injected via layout.tsx CSS variables */
+  --t-font-display: var(--font-t-display), ui-sans-serif, system-ui, sans-serif;
+  --t-font-sans: var(--font-t-sans), ui-sans-serif, system-ui, sans-serif;
+
+  font-family: var(--t-font-sans);
+  color: var(--t-ink);
+  background-color: var(--t-paper);
+}
+
+.displayFace {
+  font-family: var(--t-font-display);
+}

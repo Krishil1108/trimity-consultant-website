@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { trimityDisplayFont, trimitySansFont } from '@/config/fonts'
 
 export const metadata: Metadata = {
   title: 'About Us | Ketul Lathia & Leadership',
@@ -10,5 +11,9 @@ export const metadata: Metadata = {
 }
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return (
+    <div className={`${trimityDisplayFont.variable} ${trimitySansFont.variable}`}>
+      {children}
+    </div>
+  )
 }

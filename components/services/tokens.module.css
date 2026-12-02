@@ -17,9 +17,9 @@
   --svc-border: #d4dfec;
   --svc-border-strong: #9db2cb;
 
-  /* Font stacks loaded via app/services/layout.tsx */
-  --svc-font-display: var(--font-svc-display), ui-sans-serif, system-ui, sans-serif;
-  --svc-font-sans: var(--font-svc-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Font stacks loaded via config/fonts.ts */
+  --svc-font-display: var(--font-t-display), ui-sans-serif, system-ui, sans-serif;
+  --svc-font-sans: var(--font-t-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* Radii & focus */
   --svc-radius-sm: 6px;
