@@ -8,22 +8,14 @@ import AboutDistributionBoard from '@/components/about/AboutDistributionBoard'
 import ConceptPreviewBar, { ConceptOptionMeta } from '@/components/shared/ConceptPreviewBar'
 import tokens from '@/components/shared/tokens.module.css'
 
-const AboutMetroLine = dynamic(() => import('@/components/about/AboutMetroLine'), {
-  loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
-})
-const AboutStamps = dynamic(() => import('@/components/about/AboutStamps'), {
-  loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
-})
 const AboutFootprintMap = dynamic(() => import('@/components/about/AboutFootprintMap'), {
   loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
 })
 
-type AboutOptionId = '1' | '2' | '3' | '4'
+type AboutOptionId = '2' | '4'
 
 const ABOUT_OPTIONS: readonly ConceptOptionMeta<AboutOptionId>[] = [
-  { id: '1', short: 'Option 1', name: 'Journey Metro Line' },
   { id: '2', short: 'Option 2', name: 'Team Distribution Board' },
-  { id: '3', short: 'Option 3', name: 'Credential Stamps' },
   { id: '4', short: 'Option 4', name: 'Footprint Map' },
 ]
 
@@ -32,7 +24,7 @@ export default function AboutPage() {
 
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get('option')
-    if (param === '1' || param === '2' || param === '3' || param === '4') {
+    if (param === '2' || param === '4') {
       setSelected(param)
     }
   }, [])
@@ -54,12 +46,11 @@ export default function AboutPage() {
           selected={selected}
           onSelect={handleSelect}
           ariaLabel="About Us design options"
+          heading="Explore About View"
         />
 
         <main>
-          {selected === '1' && <AboutMetroLine />}
           {selected === '2' && <AboutDistributionBoard />}
-          {selected === '3' && <AboutStamps />}
           {selected === '4' && <AboutFootprintMap />}
         </main>
       </div>

@@ -13,11 +13,13 @@ export default function ConceptPreviewBar<T extends string>({
   selected,
   onSelect,
   ariaLabel,
+  heading = 'Preview Options (1–4)',
 }: {
   options: readonly ConceptOptionMeta<T>[]
   selected: T
   onSelect: (id: T) => void
   ariaLabel: string
+  heading?: string
 }) {
   return (
     <div
@@ -27,7 +29,7 @@ export default function ConceptPreviewBar<T extends string>({
     >
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
         <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--t-ink-muted)] whitespace-nowrap">
-          Preview Options (1–4)
+          {heading}
         </span>
         <div
           className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap gap-2"
@@ -43,7 +45,7 @@ export default function ConceptPreviewBar<T extends string>({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelect(opt.id)}
-                className={`px-3 py-2 text-left sm:text-center text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--t-focus)] ${
+                className={`px-3 py-2 text-left sm:text-center text-xs sm:text-[13px] font-semibold border sm:whitespace-nowrap leading-snug transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--t-focus)] ${
                   active
                     ? 'bg-[var(--t-navy)] border-[var(--t-navy)] text-white'
                     : 'bg-[var(--t-paper)] border-[var(--t-border)] text-[var(--t-ink)] hover:border-[var(--t-navy)]'

@@ -10,20 +10,12 @@ import tokens from '@/components/services/tokens.module.css'
 const DayInBuilding = dynamic(() => import('@/components/services/DayInBuilding'), {
   loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
 })
-const ClashReveal = dynamic(() => import('@/components/services/ClashReveal'), {
-  loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
-})
-const GiantType = dynamic(() => import('@/components/services/GiantType'), {
-  loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
-})
 
-type OptionId = '1' | '2' | '3' | '4'
+type OptionId = '1' | '2'
 
 const OPTIONS: Array<{ id: OptionId; short: string; name: string }> = [
   { id: '1', short: 'Option 1', name: 'One Continuous Line' },
   { id: '2', short: 'Option 2', name: 'A Day in the Building' },
-  { id: '3', short: 'Option 3', name: 'Clash Reveal' },
-  { id: '4', short: 'Option 4', name: 'Giant Type' },
 ]
 
 export default function ServicesPage() {
@@ -31,7 +23,7 @@ export default function ServicesPage() {
 
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get('option')
-    if (param === '1' || param === '2' || param === '3' || param === '4') {
+    if (param === '1' || param === '2') {
       setSelected(param)
     }
   }, [])
@@ -57,7 +49,7 @@ export default function ServicesPage() {
         >
           <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--svc-ink-muted)] whitespace-nowrap">
-              Preview Options (1–4)
+              Explore Services View
             </span>
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap gap-2" role="tablist" aria-label="Services design options">
               {OPTIONS.map(opt => {
@@ -88,8 +80,6 @@ export default function ServicesPage() {
         <main>
           {selected === '1' && <OneContinuousLine />}
           {selected === '2' && <DayInBuilding />}
-          {selected === '3' && <ClashReveal />}
-          {selected === '4' && <GiantType />}
         </main>
       </div>
 
