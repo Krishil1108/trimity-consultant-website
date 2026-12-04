@@ -13,7 +13,7 @@ export default function ConceptPreviewBar<T extends string>({
   selected,
   onSelect,
   ariaLabel,
-  heading = 'Preview Options (1–4)',
+  heading = 'Explore View',
 }: {
   options: readonly ConceptOptionMeta<T>[]
   selected: T

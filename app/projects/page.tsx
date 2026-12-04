@@ -14,26 +14,24 @@ const Projects700Dots = dynamic(() => import('@/components/projects/Projects700D
 const ProjectsXRayLens = dynamic(() => import('@/components/projects/ProjectsXRayLens'), {
   loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
 })
-const ProjectsFilmReel = dynamic(() => import('@/components/projects/ProjectsFilmReel'), {
-  loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
-})
 
-type ProjectsOptionId = '1' | '2' | '3' | '4'
+type ProjectsOptionId = '1' | '2' | '3'
 
 const PROJECTS_OPTIONS: readonly ConceptOptionMeta<ProjectsOptionId>[] = [
   { id: '1', short: 'Option 1', name: '700 Dots' },
   { id: '2', short: 'Option 2', name: 'X-Ray Lens' },
-  { id: '3', short: 'Option 3', name: 'Full-Bleed Film Reel' },
-  { id: '4', short: 'Option 4', name: 'Drawing Register' },
+  { id: '3', short: 'Option 3', name: 'Drawing Register' },
 ]
 
 export default function ProjectsPage() {
-  const [selected, setSelected] = useState<ProjectsOptionId>('4')
+  const [selected, setSelected] = useState<ProjectsOptionId>('3')
 
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get('option')
-    if (param === '1' || param === '2' || param === '3' || param === '4') {
+    if (param === '1' || param === '2' || param === '3') {
       setSelected(param)
+    } else if (param === '4') {
+      setSelected('3')
     }
   }, [])
 
@@ -54,13 +52,13 @@ export default function ProjectsPage() {
           selected={selected}
           onSelect={handleSelect}
           ariaLabel="Projects design options"
+          heading="Explore Projects View"
         />
 
         <main>
           {selected === '1' && <Projects700Dots />}
           {selected === '2' && <ProjectsXRayLens />}
-          {selected === '3' && <ProjectsFilmReel />}
-          {selected === '4' && <ProjectsDrawingRegister />}
+          {selected === '3' && <ProjectsDrawingRegister />}
         </main>
       </div>
 

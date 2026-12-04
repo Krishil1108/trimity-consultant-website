@@ -12,20 +12,22 @@ const AboutFootprintMap = dynamic(() => import('@/components/about/AboutFootprin
   loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
 })
 
-type AboutOptionId = '2' | '4'
+type AboutOptionId = '1' | '2'
 
 const ABOUT_OPTIONS: readonly ConceptOptionMeta<AboutOptionId>[] = [
-  { id: '2', short: 'Option 2', name: 'Team Distribution Board' },
-  { id: '4', short: 'Option 4', name: 'Footprint Map' },
+  { id: '1', short: 'Option 1', name: 'Team Distribution Board' },
+  { id: '2', short: 'Option 2', name: 'Footprint Map' },
 ]
 
 export default function AboutPage() {
-  const [selected, setSelected] = useState<AboutOptionId>('2')
+  const [selected, setSelected] = useState<AboutOptionId>('1')
 
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get('option')
-    if (param === '2' || param === '4') {
+    if (param === '1' || param === '2') {
       setSelected(param)
+    } else if (param === '4') {
+      setSelected('2')
     }
   }, [])
 
@@ -50,8 +52,8 @@ export default function AboutPage() {
         />
 
         <main>
-          {selected === '2' && <AboutDistributionBoard />}
-          {selected === '4' && <AboutFootprintMap />}
+          {selected === '1' && <AboutDistributionBoard />}
+          {selected === '2' && <AboutFootprintMap />}
         </main>
       </div>
 
