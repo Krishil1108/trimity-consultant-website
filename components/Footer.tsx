@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Mail, Phone, MapPin, ArrowUp, Sparkles } from 'lucide-react'
+import { Mail, Phone, MapPin, ArrowUp, Sparkles, Heart } from 'lucide-react'
 import WhatsAppIcon from '@/components/WhatsAppIcon'
 import { FacebookIcon, InstagramIcon, LinkedInIcon } from '@/components/SocialIcons'
 
@@ -122,12 +122,17 @@ export default function Footer() {
                     </div>
                     <span>trimitybackoffice@gmail.com</span>
                   </a>
-                  <div className="flex items-start gap-3 text-gray-400 text-sm">
-                    <div className="w-8 h-8 rounded-lg bg-primary-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <a
+                    href="https://maps.google.com/?q=Trimity+consultants+Ahmedabad"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3 text-gray-400 hover:text-primary-400 transition-colors text-sm group"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-primary-500/10 flex items-center justify-center group-hover:bg-primary-500/20 transition-colors flex-shrink-0 mt-0.5">
                       <MapPin className="w-4 h-4 text-primary-400" />
                     </div>
                     <span>1402-B, Yash Anant, Ashram Road, Opp. old Reserve bank of India, Navrangpura, Ahmedabad - 380009</span>
-                  </div>
+                  </a>
                 </div>
               </motion.div>
             </div>
@@ -211,13 +216,23 @@ export default function Footer() {
             className="mt-12 pt-8 border-t border-gray-800"
           >
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-                </span>
-                <p className="text-gray-500 text-sm text-center md:text-left">
-                  © {currentYear} Trimity Consultants. All Rights Reserved.
+              <div className="flex flex-col items-center md:items-start gap-1.5">
+                <div className="flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+                  </span>
+                  <p className="text-gray-500 text-sm text-center md:text-left">
+                    © {currentYear} Trimity Consultants. All Rights Reserved.
+                  </p>
+                </div>
+                <p className="text-xs tracking-[0.06em] text-gray-400 inline-flex items-center gap-1.5 flex-wrap justify-center md:justify-start">
+                  <span>Designed &amp; Developed with</span>
+                  <Heart className="w-3 h-3 text-[#e63946] fill-[#e63946] inline-block mx-0.5" aria-hidden="true" />
+                  <span>by</span>
+                  <span className="text-[#d4af37] font-semibold tracking-[0.08em] uppercase">
+                    ARVIZ Intelligence
+                  </span>
                 </p>
               </div>
               

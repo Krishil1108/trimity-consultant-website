@@ -126,7 +126,7 @@ export const ABOUT_CONTENT = {
       branch: 'Africa',
     },
     {
-      year: '2024',
+      year: '2026',
       title: `${COMPANY_CONFIG.projectsCountDisplay} Projects Delivered`,
       description: `A team of ${COMPANY_CONFIG.teamSizeLabel} passionate professionals, ${COMPANY_CONFIG.projectsCountDisplay} projects completed, and an unwavering commitment to engineering excellence — with many more milestones ahead.`,
     },
