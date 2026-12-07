@@ -52,10 +52,10 @@ export default function BlogsPage() {
       date: 'December 2026',
     },
     {
-      category: 'BIM & 3D Coordination',
+      category: 'Electrical & Power Systems',
       icon: Cpu,
-      title: 'Zero-Clash Execution: Navigating Revit MEP LOD 400',
-      description: 'Why resolving pipe-duct-cable tray intersections before site mobilization prevents 90% of on-site rework.',
+      title: 'HT/LT Substation & Load Planning for Commercial Complexes',
+      description: 'Best practices for transformer sizing, DG synchronization, and energy-efficient LV distribution across multi-tenant developments.',
       status: 'In Review',
       date: 'December 2026',
     },

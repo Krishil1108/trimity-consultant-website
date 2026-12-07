@@ -95,24 +95,6 @@ export function ProcessStrip({ compact = false }: { compact?: boolean }) {
   )
 }
 
-export function BimBand() {
-  return (
-    <div className="border border-[var(--svc-border)] border-l-4 border-l-[var(--svc-brand-navy)] bg-[var(--svc-surface)] px-5 py-5 sm:px-7 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--svc-brand-blue)] mb-1">
-          {SERVICES_PAGE_COPY.bim.label}
-        </span>
-        <p className="text-base sm:text-lg font-semibold text-[var(--svc-ink)]">
-          {SERVICES_PAGE_COPY.bim.text}
-        </p>
-      </div>
-      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--svc-ink-muted)] shrink-0">
-        {SERVICES_PAGE_COPY.proofLine}
-      </span>
-    </div>
-  )
-}
-
 export function ClosingCta() {
   const { closingCta } = SERVICES_PAGE_COPY
 

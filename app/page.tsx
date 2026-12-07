@@ -12,6 +12,7 @@ import MouseParallax from '@/components/MouseParallax'
 import XRayHero from '@/components/XRayHero'
 import XRayRevealer from '@/components/XRayRevealer'
 import BuildingElevator from '@/components/BuildingElevator'
+import FootprintAtlasSection from '@/components/footprint/FootprintAtlasSection'
 
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -45,7 +46,7 @@ export default function Home() {
             <div key={si} className="flex gap-8">
               {[
                 { icon: '✦', text: 'AI-Assisted Design Coordination' },
-                { icon: '🏗️', text: 'BIM & Digital Twin Integration' },
+                { icon: '🛡️', text: 'NBC Compliant Fire & Life Safety' },
                 { icon: '🌱', text: 'IGBC Accredited Sustainable Design' },
                 { icon: '✦', text: '700+ Projects Delivered' },
                 { icon: '⚡', text: 'MEPF Engineering Excellence' },
@@ -109,189 +110,8 @@ export default function Home() {
       {/* Building Elevator Scroll Section */}
       <BuildingElevator />
 
-      {/* Wave Divider */}
-      <div className="relative h-10 overflow-hidden bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800">
-        <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className="absolute top-0 w-full h-full rotate-180" fill="#f8fafc">
-          <path d="M0,40 L0,20 Q360,0 720,20 Q1080,40 1440,20 L1440,40 Z" />
-        </svg>
-      </div>
-
-      {/* Global Reach Section */}
-      <section className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 overflow-hidden">
-        {/* Animated Background */}
-        <motion.div
-          className="absolute inset-0 opacity-10"
-          animate={{
-            backgroundPosition: ['0% 0%', '100% 100%'],
-          }}
-          transition={{ duration: 20, repeat: Infinity, repeatType: 'reverse' }}
-          style={{
-            backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)',
-            backgroundSize: '50px 50px',
-          }}
-        />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
-              Global Engineering Excellence
-            </h2>
-            <p className="text-base sm:text-lg text-primary-100 max-w-3xl mx-auto">
-              Delivering world-class MEPF solutions across continents
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            {/* Globe Visualization */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="relative flex items-center justify-center lg:justify-start"
-            >
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80">
-                {/* Animated rotating rings */}
-                <motion.div
-                  className="absolute inset-0 rounded-full border-4 border-white/20"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                />
-                <motion.div
-                  className="absolute inset-4 rounded-full border-4 border-white/30"
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                />
-                <motion.div
-                  className="absolute inset-8 rounded-full border-4 border-white/40"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                />
-                
-                {/* Center globe icon */}
-                <motion.div
-                  className="absolute inset-0 flex items-center justify-center"
-                  animate={{ 
-                    scale: [1, 1.05, 1],
-                  }}
-                  transition={{ duration: 4, repeat: Infinity }}
-                >
-                  <div className="relative">
-                    <motion.div
-                      className="absolute inset-0 bg-white/20 rounded-full blur-2xl"
-                      animate={{ scale: [1, 1.2, 1] }}
-                      transition={{ duration: 3, repeat: Infinity }}
-                    />
-                    <svg 
-                      className="w-32 h-32 sm:w-40 sm:h-40 text-white relative z-10" 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                    >
-                      <path 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                        strokeWidth={1.5} 
-                        d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" 
-                      />
-                    </svg>
-                  </div>
-                </motion.div>
-
-                {/* Floating location badges */}
-                <motion.div
-                  className="absolute top-8 right-0 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg"
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: 0 }}
-                >
-                  🇮🇳 India
-                </motion.div>
-                <motion.div
-                  className="absolute bottom-8 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg"
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: 2 }}
-                >
-                  ZA Africa
-                </motion.div>
-              </div>
-            </motion.div>
-
-            {/* Project Locations */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="space-y-4 sm:space-y-6"
-            >
-              {[
-                {
-                  country: "India",
-                  icon: "🇮🇳",
-                  color: "from-orange-400 to-orange-600",
-                  projects: "650+",
-                  description: "Leading MEPF projects across residential, commercial, and industrial sectors"
-                },
-                {
-                  country: "Africa",
-                  icon: "ZA",
-                  color: "from-blue-400 to-blue-600",
-                  projects: "15+",
-                  description: "Expanding engineering solutions across African infrastructure"
-                }
-              ].map((location, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.15 }}
-                  whileHover={{ scale: 1.03, x: 10 }}
-                  className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6 border border-white/20 hover:bg-white/15 transition-all cursor-pointer group"
-                >
-                  <div className="flex items-start space-x-4">
-                    <motion.div
-                      className={`flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-gradient-to-br ${location.color} flex items-center justify-center text-2xl sm:text-3xl shadow-lg`}
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      {location.icon}
-                    </motion.div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-2">
-                        <h3 className="text-lg sm:text-xl font-bold text-white">{location.country}</h3>
-                        <span className={`px-3 py-1 rounded-full bg-gradient-to-r ${location.color} text-white text-sm font-semibold shadow-lg`}>
-                          {location.projects}
-                        </span>
-                      </div>
-                      <p className="text-sm sm:text-base text-primary-100 leading-relaxed">
-                        {location.description}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Wave Divider */}
-      <div className="relative h-12 overflow-hidden bg-gray-50">
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="absolute top-0 w-full h-full" fill="none">
-          <path d="M0,0 Q360,48 720,24 Q1080,0 1440,32 L1440,0 Z" fill="url(#waveGradient)" />
-          <defs>
-            <linearGradient id="waveGradient" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#0369a1" />
-              <stop offset="50%" stopColor="#0284c7" />
-              <stop offset="100%" stopColor="#0369a1" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
+      {/* India & Africa Engineering Footprint Atlas */}
+      <FootprintAtlasSection />
 
       {/* Quick Links Section */}
       <section className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">

@@ -17,7 +17,7 @@ VERIFIED KNOWLEDGE BASE:
 
 1. FIRM OVERVIEW & TRACK RECORD:
 - Name: **Trimity Consultants** (Founded in **2019** in Ahmedabad, India).
-- Leadership Experience: **18+ years** of MEPF industry excellence (Founder's career started in **2006**; 17+ years in utility consultancy).
+- Leadership Experience: **18+ years** of MEPF industry excellence (Founder's career started in **2008**; 17+ years in utility consultancy).
 - Portfolio: **700+ completed projects** — **650+ across India** (Ahmedabad, Surat, Vadodara, Mumbai, Pune, Sanand, Bengaluru) and **15+ international projects across Africa**.
 - Team: **10+ dedicated engineering & operations professionals**, **50+ satisfied clients**.
 - Standards & Accreditations: **IGBC** (Indian Green Building Council) sustainable practices, **NBC** (National Building Code of India), IS Codes, ASHRAE, NFPA.
@@ -38,11 +38,10 @@ VERIFIED KNOWLEDGE BASE:
 - **Direct WhatsApp**: https://wa.me/919662474538
 
 4. CORE SERVICES (Visit [Services](/services)):
-- **Mechanical Service (HVAC)**: Custom HVAC system design & consulting, central chilled water plants, VRV/VRF air conditioning, ventilation for all building areas, basement & stairwell pressurization.
-- **Electrical & Low Voltage (ELV)**: Electrical load calculations & HT/LT power distribution, transformer & DG set planning, lighting & power systems, fire alarms, CCTV & security integration, solar & smart building automation.
-- **Plumbing Services (PHE)**: Water supply & distribution design, sewage collection & disposal systems, Sewage Treatment Plant (STP) design, and rainwater harvesting solutions.
-- **Fire Fighting Services**: NBC & local code compliance, automatic sprinkler & hydrant systems, fire detection & alarm integration, stairwell pressurization & life safety.
-- **BIM & 3D Coordination**: Revit MEP 3D modeling, inter-disciplinary clash detection before site mobilization, and coordinated engineering drawings.
+- **Plumbing & Sanitation Design**: Water supply, sewage disposal, and rainwater disposal as well as harvesting.
+- **Fire Fighting Systems**: Code-compliant sprinkler and hydrant systems (NBC compliance and fire detection).
+- **HVAC Engineering**: Heating system, basement and toilet ventilation system, as well as air conditioning system.
+- **Electrical Systems**: HT/LT load calculations, transformers, DG backup, lighting, CCTV, and ELV integration.
 
 5. PROJECT SECTORS & 3D SHOWCASE (Visit [Projects](/projects)):
 - Sectors: **Luxury Bungalows**, **Mixed-Use Developments**, **Hotels & Hospitals (Healthcare & Hospitality)**, **Industrial Projects**, **Residential Towers**, and **Commercial Offices**.
@@ -104,7 +103,7 @@ function getFallbackReply(message: string): string {
     lower.includes('vraj') ||
     lower.includes('darshit')
   ) {
-    return "**Leadership & Core Team at Trimity Consultants:**\n\n• **Mr. Ketul Lathia** — Founder & Principal MEPF Consultant (Civil Engineer, **IGBC Accredited Professional**, Member of Fire & Safety Association of India; career since 2006)\n• **Mrs. Binjal Lathia** — Admin, Operations, Accounts & Compliance\n• **Mr. Piyush Diwan** — Project Manager\n• **Mr. Vraj Patel** — Project Co-ordinator\n• **Mr. Darshit Darji** — Junior Engineer\n\nSupported by a **10+ member** engineering team delivering excellence since 2019. Visit [About Us](/about) for more."
+    return "**Leadership & Core Team at Trimity Consultants:**\n\n• **Mr. Ketul Lathia** — Founder & Principal MEPF Consultant (Civil Engineer, **IGBC Accredited Professional**, Member of Fire & Safety Association of India; career since 2008)\n• **Mrs. Binjal Lathia** — Admin, Operations, Accounts & Compliance\n• **Mr. Piyush Diwan** — Project Manager\n• **Mr. Vraj Patel** — Project Co-ordinator\n• **Mr. Darshit Darji** — Junior Engineer\n\nSupported by a **10+ member** engineering team delivering excellence since 2019. Visit [About Us](/about) for more."
   }
 
   // 5. Head Office, Address & Hours (includes full office hours too)
@@ -167,15 +166,17 @@ function getFallbackReply(message: string): string {
   if (
     lower.includes('hvac') ||
     lower.includes('mechanical') ||
-    lower.includes('air conditioning') ||
+    lower.includes('air condition') ||
+    lower.includes('heating') ||
     lower.includes('chiller') ||
     lower.includes('vrv') ||
     lower.includes('vrf') ||
     lower.includes('ventilation') ||
-    lower.includes('pressurization')
+    lower.includes('toilet') ||
+    lower.includes('basement')
   ) {
     disciplines.push(
-      "**Mechanical (HVAC) Design:**\n• Custom HVAC system design & consulting\n• Centralized chilled water plants & VRV/VRF systems\n• Ventilation design for all building areas\n• Basement & stairwell pressurization"
+      "**HVAC Engineering:**\n• Heating system design\n• Basement and toilet ventilation system\n• Air conditioning system design & consulting"
     )
   }
 
@@ -191,20 +192,21 @@ function getFallbackReply(message: string): string {
     /\bbms\b/.test(lower)
   ) {
     disciplines.push(
-      "**Electrical & Low Voltage (ELV) Services:**\n• Electrical load calculation & HT/LT distribution\n• Transformer & DG set backup planning\n• Interior, architectural & emergency lighting\n• Fire alarms, CCTV & security integration"
+      "**Electrical Systems:**\n• HT/LT load calculations & power distribution\n• Transformers & DG backup planning\n• Lighting design, CCTV & ELV integration"
     )
   }
 
   if (
     lower.includes('plumbing') ||
+    lower.includes('sanitation') ||
     lower.includes('water') ||
     lower.includes('drainage') ||
     lower.includes('sewage') ||
-    /\bstp\b/.test(lower) ||
+    lower.includes('harvesting') ||
     /\bphe\b/.test(lower)
   ) {
     disciplines.push(
-      "**Plumbing & PHE Systems:**\n• Water supply & pressurized distribution networks\n• Sewage collection & disposal systems\n• Sewage Treatment Plant (STP) & recycling design\n• Rainwater harvesting solutions\n📖 See Ketul Lathia's [Plumbing in Bungalow Projects Guide](/blogs/plumbing-in-bungalow-projects)"
+      "**Plumbing & Sanitation Design:**\n• Water supply systems\n• Sewage disposal systems\n• Rainwater disposal as well as harvesting\n📖 See Ketul Lathia's [Plumbing in Bungalow Projects Guide](/blogs/plumbing-in-bungalow-projects)"
     )
   }
 
@@ -217,13 +219,7 @@ function getFallbackReply(message: string): string {
     /\bnfpa\b/.test(lower)
   ) {
     disciplines.push(
-      "**Fire Fighting & Life Safety Engineering:**\n• Complete fire safety consulting & NBC compliance\n• Automatic sprinkler & internal/external hydrant networks\n• Fire detection & alarm system integration\n• Smoke management & stairwell pressurization"
-    )
-  }
-
-  if (/\bbim\b/.test(lower) || /\b3d\b/.test(lower) || lower.includes('revit') || lower.includes('clash') || /\bboq\b/.test(lower)) {
-    disciplines.push(
-      "**BIM 3D Coordination (Revit MEP):**\n• Inter-disciplinary clash detection across HVAC, Plumbing, Electrical & Structure\n• Explore interactive 3D renders on our [Projects Page](/projects)"
+      "**Fire Fighting Systems:**\n• Code-compliant sprinkler and hydrant system design\n• NBC compliance & fire detection integration"
     )
   }
 
@@ -232,7 +228,7 @@ function getFallbackReply(message: string): string {
   }
 
   if (lower.includes('service') || lower.includes('mepf') || lower.includes('mep') || lower.includes('what do you do')) {
-    return "Trimity Consultants provides complete **MEPF Engineering & Consultancy**:\n\n• **Mechanical (HVAC)** — Chilled water, VRV/VRF, ventilation & pressurization\n• **Electrical & ELV** — Load calc, transformers, DG sets, lighting, CCTV & fire alarms\n• **Plumbing (PHE)** — Water supply, sewage, STP & rainwater harvesting\n• **Fire Fighting** — NBC compliance, sprinklers, hydrants & fire detection\n• **BIM & 3D Coordination** — Clash-free execution drawings\n\n🔗 [Explore Services](/services)"
+    return "Trimity Consultants provides complete **MEPF Engineering & Consultancy**:\n\n• **Plumbing & Sanitation Design** — Water supply, sewage disposal, rainwater disposal & harvesting\n• **Fire Fighting Systems** — Code-compliant sprinkler and hydrant systems\n• **HVAC Engineering** — Heating system, basement & toilet ventilation, air conditioning\n• **Electrical Systems** — HT/LT load calculations, transformers, DG backup, lighting, CCTV & ELV integration\n\n🔗 [Explore Services](/services)"
   }
 
   // 9. Projects, Sectors & Cities

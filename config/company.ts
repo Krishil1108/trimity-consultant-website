@@ -21,7 +21,7 @@ export interface MilestoneItem {
 }
 
 export interface DisciplineItem {
-  id: 'plumbing' | 'fire' | 'hvac' | 'electrical' | 'management' | 'bim'
+  id: 'plumbing' | 'fire' | 'hvac' | 'electrical'
   label: string
   description: string
   accentHex: string
@@ -102,7 +102,7 @@ export const ABOUT_CONTENT = {
   journeySubtitle: 'Milestones that define who we are',
   milestones: [
     {
-      year: '2006',
+      year: '2008',
       title: "Founder's Career Begins",
       description: `Mr. Ketul Lathia starts his professional journey in utility consultancy, building expertise across MEPF disciplines with ${COMPANY_CONFIG.founderYears} years of hands-on experience.`,
     },
@@ -138,21 +138,21 @@ export const ABOUT_CONTENT = {
       id: 'plumbing',
       label: 'Plumbing & Sanitation Design',
       description:
-        'Water supply zoning, gravity drainage networks, STP wastewater treatment, and rainwater harvesting.',
+        'Water supply, Sewage disposal and Rain water disposal as well as harvesting.',
       accentHex: '#159A7A',
     },
     {
       id: 'fire',
       label: 'Fire Fighting Systems',
       description:
-        'NBC-compliant sprinkler, hydrant, detection, and smoke extraction safety engineering.',
+        'Code-compliant sprinkler and Hydrant system.',
       accentHex: '#D93A36',
     },
     {
       id: 'hvac',
       label: 'HVAC Engineering',
       description:
-        'Chilled water plants, VRF zoning, ventilation, and stairwell/basement pressurization.',
+        'Heating system, Basement and Toilet ventilation system as well as Air conditioning system.',
       accentHex: '#2F7FD1',
     },
     {
@@ -161,20 +161,6 @@ export const ABOUT_CONTENT = {
       description:
         'HT/LT load calculations, transformers, DG backup, lighting, CCTV, and ELV integration.',
       accentHex: '#E8A317',
-    },
-    {
-      id: 'management',
-      label: 'Project Management',
-      description:
-        'Schedule coordination, contractor technical reviews, site inspections, and handover quality checks.',
-      accentHex: '#05699F',
-    },
-    {
-      id: 'bim',
-      label: 'BIM & CAD Coordination',
-      description:
-        'Multi-disciplinary Revit 3D modeling and clash-free GFC drawing production.',
-      accentHex: '#0D1B33',
     },
   ] satisfies DisciplineItem[],
   teamHeading: 'The Faces Behind the Function',
@@ -222,7 +208,7 @@ export const ABOUT_CONTENT = {
     {
       mark: '01 / CO',
       title: 'Collaboration',
-      description: 'Working together for excellence',
+      description: 'Expert associates, quality input for you',
     },
     {
       mark: '02 / IN',
@@ -232,12 +218,12 @@ export const ABOUT_CONTENT = {
     {
       mark: '03 / DE',
       title: 'Dedication',
-      description: 'Committed to quality delivery',
+      description: 'Best solutions for your easier life',
     },
   ] satisfies ValueItem[],
   cta: {
     heading: 'Discuss Your Next MEPF Project',
-    body: 'Connect with our Ahmedabad engineering desk for HVAC, Electrical, Plumbing, Fire Fighting, and BIM coordination.',
+    body: 'Connect with our Ahmedabad engineering desk for HVAC, Electrical, Plumbing, and Fire Fighting consultancy.',
     primaryLabel: 'Contact Us',
     primaryHref: '/contact',
     secondaryLabel: 'View Services',

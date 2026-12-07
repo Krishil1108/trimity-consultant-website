@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { FIRM_EXPERIENCE, SERVICES_LIST, SERVICES_PAGE_COPY } from '@/config/services'
-import { BimBand, ClosingCta, ProcessStrip, TickIcon, usePrefersReducedMotion } from './ServicesShared'
+import { ClosingCta, ProcessStrip, TickIcon, usePrefersReducedMotion } from './ServicesShared'
 import styles from './OneContinuousLine.module.css'
 
 type Pt = [number, number]
@@ -599,9 +599,8 @@ export default function OneContinuousLine() {
           })}
         </div>
 
-        {/* BIM Stop + Delivery Process Strip */}
+        {/* Delivery Process Strip */}
         <div className={styles.stopsWrap}>
-          <BimBand />
           <ProcessStrip />
           <div ref={plugRef} className={styles.ctaPlugAnchor} aria-hidden="true" />
         </div>

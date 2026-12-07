@@ -1,5 +1,4 @@
 import { Metadata } from 'next'
-import { trimityDisplayFont, trimitySansFont } from '@/config/fonts'
 
 export const metadata: Metadata = {
   title: 'Landmark Projects Portfolio | 700+ Projects in India & Africa',
@@ -11,9 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default function ProjectsLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className={`${trimityDisplayFont.variable} ${trimitySansFont.variable}`}>
-      {children}
-    </div>
-  )
+  return <>{children}</>
 }

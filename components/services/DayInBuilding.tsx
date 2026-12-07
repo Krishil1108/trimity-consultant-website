@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { DisciplineId, FIRM_EXPERIENCE, SERVICES_LIST, SERVICES_PAGE_COPY } from '@/config/services'
-import { BimBand, ClosingCta, ProcessStrip, TickIcon, usePrefersReducedMotion } from './ServicesShared'
+import { ClosingCta, ProcessStrip, TickIcon, usePrefersReducedMotion } from './ServicesShared'
 import styles from './DayInBuilding.module.css'
 
 // Hourly load curves from 06:00 to 24:00 (normalized 0..1)
@@ -352,7 +352,6 @@ export default function DayInBuilding() {
           })}
         </section>
 
-        <BimBand />
         <ProcessStrip />
       </div>
 

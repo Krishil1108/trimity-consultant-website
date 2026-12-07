@@ -330,7 +330,7 @@ export function HorizontalRenderGalleries() {
     >
       <div className="mb-8">
         <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--t-blue)]">
-          BIM & 3D Renders
+          3D Architectural Renders
         </span>
         <h2
           id="project-visualisations-heading"

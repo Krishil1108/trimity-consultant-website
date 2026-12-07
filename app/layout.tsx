@@ -1,10 +1,22 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Barlow_Condensed, Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import AIAssistant from '@/components/AIAssistant'
 
 const inter = Inter({ subsets: ['latin'] })
+const trimityDisplayFont = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-t-display',
+  display: 'swap',
+})
+const trimitySansFont = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-t-sans',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.trimity.co.in'),
@@ -13,7 +25,7 @@ export const metadata: Metadata = {
     template: '%s | Trimity Consultants',
   },
   description:
-    'Trimity Consultants is a premier MEPF engineering consultancy based in Ahmedabad, Gujarat, India, led by Ketul Lathia. Specializing in high-performance Plumbing, HVAC, Electrical, Fire Fighting design, and BIM coordination for bungalows, high-rises, and industrial projects.',
+    'Trimity Consultants is a premier MEPF engineering consultancy based in Ahmedabad, Gujarat, India, led by Ketul Lathia. Specializing in high-performance Plumbing, HVAC, Electrical, and Fire Fighting design for bungalows, high-rises, and industrial projects.',
   keywords: [
     'Trimity Consultants',
     'Trimity',
@@ -25,7 +37,6 @@ export const metadata: Metadata = {
     'HVAC design consultants India',
     'Electrical engineering consultants',
     'Fire fighting design consultants',
-    'BIM MEPF coordination',
     'Bungalow plumbing design',
   ],
   authors: [{ name: 'Ketul Lathia, Trimity Consultants' }],
@@ -155,7 +166,6 @@ const organizationSchema = {
         'HVAC Engineering',
         'Electrical Substations & Low Voltage Design',
         'Fire Fighting & Life Safety Design',
-        'BIM & Revit 3D Coordination',
         'Bungalow Plumbing Architecture',
         'Green Building IGBC Standards',
       ],
@@ -181,7 +191,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${trimityDisplayFont.variable} ${trimitySansFont.variable}`}>
       <head>
         <script
           type="application/ld+json"

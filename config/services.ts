@@ -27,14 +27,10 @@ export const SERVICES_PAGE_COPY = {
   h1: 'Our Services',
   subtitle: 'Comprehensive MEPF engineering solutions for modern infrastructure',
   proofLine: '700+ projects delivered across India and Africa',
-  bim: {
-    label: 'BIM Coordination',
-    text: 'BIM-based MEPF coordination to resolve clashes before construction',
-  },
   processSteps: [
     'Concept',
     'Design',
-    'BIM coordination',
+    'Coordination',
     'Site support',
   ] as const,
   closingCta: {

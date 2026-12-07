@@ -17,10 +17,10 @@ export default function Footer() {
       { name: 'Projects', href: '/projects' },
     ],
     services: [
-      { name: 'MEPF Consulting', href: '/services' },
-      { name: 'Project Management', href: '/services' },
-      { name: 'Design Engineering', href: '/services' },
-      { name: 'Quality Assurance', href: '/services' },
+      { name: 'Plumbing & Sanitation Design', href: '/services' },
+      { name: 'Fire Fighting Systems', href: '/services' },
+      { name: 'HVAC Engineering', href: '/services' },
+      { name: 'Electrical Systems', href: '/services' },
     ],
     resources: [
       { name: 'Blogs', href: '/blogs' },
