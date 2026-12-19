@@ -43,17 +43,17 @@ export default function Navigation() {
         style={{ scaleX }}
       />
 
-      <header className="fixed top-0 w-full z-50 bg-white/92 backdrop-blur-xl border-b border-[#D4DFEC]/80 shadow-[0_2px_18px_-8px_rgba(13,27,51,0.12)]">
+      <header className="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-[#D4DFEC] shadow-[0_2px_18px_-8px_rgba(13,27,51,0.12)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4 h-16 sm:h-20">
-            {/* Brand Logo */}
+            {/* Brand Logo (Transparent PNG) */}
             <Link
               href="/"
               onClick={() => setIsOpen(false)}
               className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05699F] rounded-lg"
             >
               <Image
-                src="/logo-thumb.png"
+                src="/logo-transparent.png"
                 alt="Trimity Consultants Logo"
                 width={1183}
                 height={256}
@@ -89,7 +89,7 @@ export default function Navigation() {
             <div className="hidden lg:flex items-center gap-3 shrink-0">
               <a
                 href="tel:+919662474538"
-                className="hidden xl:inline-flex items-center gap-1.5 text-xs font-semibold text-[#42536B] hover:text-[#05699F] px-2.5 py-1.5 rounded-full transition-colors"
+                className="hidden xl:inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D1B33] hover:text-[#05699F] bg-[#F7F9FC] border border-[#D4DFEC] px-3 py-1.5 rounded-full transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-[#05699F]" />
                 <span>+91 96624 74538</span>
