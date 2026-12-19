@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -102,12 +102,29 @@ const SYSTEM_FLOORS: SystemFloor[] = [
 
 export default function BuildingElevator() {
   const [activeFloorIndex, setActiveFloorIndex] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
   const activeFloor = SYSTEM_FLOORS[activeFloorIndex]
   const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (isPaused) return
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (mq.matches) return
+
+    const timer = window.setInterval(() => {
+      setActiveFloorIndex(prev => (prev + 1) % SYSTEM_FLOORS.length)
+    }, 4500)
+
+    return () => window.clearInterval(timer)
+  }, [isPaused, activeFloorIndex])
 
   return (
     <section 
       ref={containerRef}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
       className="relative w-full bg-slate-950 py-16 md:py-24 border-y border-slate-800/80 overflow-hidden"
     >
       {/* Subtle blueprint grid background */}

@@ -11,27 +11,23 @@ import tokens from '@/components/shared/tokens.module.css'
 const Projects700Dots = dynamic(() => import('@/components/projects/Projects700Dots'), {
   loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
 })
-const ProjectsXRayLens = dynamic(() => import('@/components/projects/ProjectsXRayLens'), {
-  loading: () => <div className="min-h-[60vh] bg-[#f7f9fc]" />,
-})
 
-type ProjectsOptionId = '1' | '2' | '3'
+type ProjectsOptionId = '1' | '2'
 
 const PROJECTS_OPTIONS: readonly ConceptOptionMeta<ProjectsOptionId>[] = [
   { id: '1', short: 'Option 1', name: '700 Dots' },
-  { id: '2', short: 'Option 2', name: 'X-Ray Lens' },
-  { id: '3', short: 'Option 3', name: 'Drawing Register' },
+  { id: '2', short: 'Option 2', name: 'Drawing Register' },
 ]
 
 export default function ProjectsPage() {
-  const [selected, setSelected] = useState<ProjectsOptionId>('3')
+  const [selected, setSelected] = useState<ProjectsOptionId>('2')
 
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get('option')
-    if (param === '1' || param === '2' || param === '3') {
+    if (param === '1' || param === '2') {
       setSelected(param)
-    } else if (param === '4') {
-      setSelected('3')
+    } else if (param === '3' || param === '4') {
+      setSelected('2')
     }
   }, [])
 
@@ -57,8 +53,7 @@ export default function ProjectsPage() {
 
         <main>
           {selected === '1' && <Projects700Dots />}
-          {selected === '2' && <ProjectsXRayLens />}
-          {selected === '3' && <ProjectsDrawingRegister />}
+          {selected === '2' && <ProjectsDrawingRegister />}
         </main>
       </div>
 
