@@ -1,11 +1,12 @@
 .root {
-  --rt-bg: #0e1116;
-  --rt-text: #ffffff;
-  --rt-muted: #9aa2b1;
-  --rt-accent: #ff5b2e;
-  --rt-accent-side: #c94420;
-  --rt-floor: #1c2333;
-  --rt-edge: #3a4a70;
+  --rt-bg: #f7f9fc;
+  --rt-surface: #ffffff;
+  --rt-text: #0d1b33;
+  --rt-muted: #42536b;
+  --rt-accent: #05699f;
+  --rt-accent-side: #0b4a75;
+  --rt-floor: #e6eff8;
+  --rt-edge: #9db8d6;
   --rt-display: var(--font-rt-display), 'Space Grotesk', system-ui, sans-serif;
   --rt-mono: var(--font-rt-mono), 'IBM Plex Mono', ui-monospace, monospace;
   background-color: var(--rt-bg);
@@ -13,8 +14,8 @@
 }
 
 .introBar {
-  border-bottom: 1px solid #1e2636;
-  background-color: #0b0e13;
+  border-bottom: 1px solid #d4dfec;
+  background-color: #ffffff;
 }
 
 .skipLink {
@@ -22,15 +23,17 @@
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--rt-muted);
-  border: 1px solid #2b354b;
+  color: var(--rt-text);
+  background-color: #f7f9fc;
+  border: 1px solid #b8cae0;
   padding: 6px 12px;
-  transition: color 180ms ease, border-color 180ms ease;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 
 .skipLink:hover,
 .skipLink:focus-visible {
-  color: var(--rt-text);
+  color: #ffffff;
+  background-color: var(--rt-accent);
   border-color: var(--rt-accent);
   outline: none;
 }
@@ -61,7 +64,7 @@
   align-items: center;
   gap: 24px;
   padding: 20px 32px 28px;
-  background: radial-gradient(circle at 30% 45%, #161d2b 0%, #0e1116 70%);
+  background: radial-gradient(circle at 30% 45%, #ffffff 0%, #eaf2fb 55%, #dfeaf7 100%);
 }
 
 @media (min-width: 640px) {
@@ -148,28 +151,28 @@
 
 .floorActive .topFace {
   border-color: var(--rt-accent);
-  box-shadow: 0 0 28px rgba(255, 91, 46, 0.35);
+  box-shadow: 0 0 28px rgba(5, 105, 159, 0.36);
 }
 
 .topImageWrap {
   position: absolute;
   inset: 0;
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 .topGrid {
   position: absolute;
   inset: 0;
-  background-color: rgba(14, 17, 22, 0.55);
+  background-color: rgba(13, 27, 51, 0.34);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
   background-size: 30px 30px;
   transition: background-color 0.4s ease;
 }
 
 .floorActive .topGrid {
-  background-color: rgba(255, 91, 46, 0.52);
+  background-color: rgba(5, 105, 159, 0.45);
 }
 
 .floorTag {
@@ -183,18 +186,18 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ffffff;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 2px 8px rgba(13, 27, 51, 0.85);
 }
 
 /* Side faces (26px high, transform-origin 0 0) */
 .side {
   position: absolute;
-  background-color: var(--rt-floor);
+  background-color: #dbe7f4;
   border: 1px solid var(--rt-edge);
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.09) 0px,
-    rgba(255, 255, 255, 0.09) 10px,
+    rgba(13, 27, 51, 0.14) 0px,
+    rgba(13, 27, 51, 0.14) 10px,
     transparent 10px,
     transparent 20px
   );
@@ -204,8 +207,8 @@
 .sideV {
   background-image: repeating-linear-gradient(
     0deg,
-    rgba(255, 255, 255, 0.09) 0px,
-    rgba(255, 255, 255, 0.09) 10px,
+    rgba(13, 27, 51, 0.14) 0px,
+    rgba(13, 27, 51, 0.14) 10px,
     transparent 10px,
     transparent 20px
   );
@@ -214,6 +217,23 @@
 .floorActive .side {
   background-color: var(--rt-accent-side);
   border-color: var(--rt-accent);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.22) 0px,
+    rgba(255, 255, 255, 0.22) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+.floorActive .sideV {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.22) 0px,
+    rgba(255, 255, 255, 0.22) 10px,
+    transparent 10px,
+    transparent 20px
+  );
 }
 
 .sideNorth {
@@ -256,8 +276,9 @@
 .panel {
   position: relative;
   z-index: 10;
-  background: rgba(20, 25, 36, 0.94);
-  border: 1px solid #283349;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #cbd8e8;
+  box-shadow: 0 20px 44px -20px rgba(13, 27, 51, 0.18);
   padding: 24px 26px;
   max-height: calc(100vh - 130px);
   overflow-y: auto;
@@ -291,7 +312,7 @@
   right: 0;
   bottom: 0;
   height: 4px;
-  background-color: #1c2333;
+  background-color: #d4dfec;
   z-index: 20;
 }
 

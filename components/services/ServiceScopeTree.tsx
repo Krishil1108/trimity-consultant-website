@@ -290,11 +290,6 @@ export function ServiceScopeTree() {
           >
             Build Your MEP Combination &amp; Team
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-[var(--svc-ink-muted)] leading-relaxed">
-            Pick any single service, combine disciplines such as{' '}
-            <strong className="font-semibold text-[var(--svc-ink)]">Mechanical + Plumbing</strong>,
-            or select all three. Toggle disciplines below to light up your custom routing tree.
-          </p>
         </div>
 
         {/* Two-Step Multi-Select Control Deck */}
@@ -993,22 +988,35 @@ export function ServiceScopeTree() {
           ))}
         </div>
 
-        {/* Bottom CTA Strip */}
-        <div className="mt-8 rounded-2xl bg-[var(--svc-surface)] border border-[var(--svc-border)] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-sm">
-          <div className="text-sm text-[var(--svc-ink)]">
-            Selected scope:{' '}
-            <strong className="text-[var(--svc-brand-navy)]">
-              {activeScopeSummary} — {activePropertyLabel}
-            </strong>
-            . Ready to get this coordinated cleanly for your site?
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 bg-[var(--svc-brand-navy)] text-white text-sm font-semibold hover:bg-[var(--svc-brand-blue)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--svc-focus)] focus-visible:ring-offset-2 shrink-0"
-          >
-            Discuss {activeScopeSummary} ({activePropertyLabel}) →
-          </Link>
-        </div>
+        {/* Action Strip */}
+        {(() => {
+          const teamSummaryLines = selectedDisciplines.map((d) => {
+            if (d === 'plumbing') {
+              const people = tierPeople[selectedProperty].map((p) => `${p.name} (${p.role})`).join(', ')
+              return `• Plumbing (${activePropertyLabel}): ${people}`
+            }
+            const assoc = ASSOCIATE_SPECIALISTS[d][selectedProperty]
+            return `• ${DISCIPLINE_SHORT_LABEL[d]} (${activePropertyLabel}): ${assoc.leadRole} — ${assoc.scopeSummary}`
+          })
+          const formattedDetails = [
+            `Services: ${activeScopeSummary}`,
+            `Property Category: ${activePropertyLabel}`,
+            `Assigned Execution Team:`,
+            ...teamSummaryLines,
+          ].join('\n')
+          const contactHref = `/contact?services=${encodeURIComponent(activeScopeSummary)}&property=${encodeURIComponent(activePropertyLabel)}&details=${encodeURIComponent(formattedDetails)}`
+
+          return (
+            <div className="mt-8 flex justify-end">
+              <Link
+                href={contactHref}
+                className="inline-flex items-center justify-center rounded-xl px-6 py-3 bg-[var(--svc-brand-navy)] text-white text-sm font-semibold hover:bg-[var(--svc-brand-blue)] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--svc-focus)] focus-visible:ring-offset-2"
+              >
+                Discuss {activeScopeSummary} ({activePropertyLabel}) →
+              </Link>
+            </div>
+          )
+        })()}
       </div>
     </section>
   )
