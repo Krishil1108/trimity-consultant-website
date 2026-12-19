@@ -21,9 +21,10 @@ export async function POST(request: NextRequest) {
     const property = String(body?.property ?? '').trim()
     const message = String(body?.message ?? '').trim()
 
-    if (!message && !services) {
+    const phoneDigits = phone.replace(/\D/g, '')
+    if (name.length < 2 || phoneDigits.length < 7) {
       return NextResponse.json(
-        { error: 'Please include your project details or selected services.' },
+        { error: 'Please provide your Name and a valid Phone / WhatsApp number.' },
         { status: 400 }
       )
     }

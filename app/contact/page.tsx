@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import WhatsAppIcon from '@/components/WhatsAppIcon'
@@ -50,7 +50,34 @@ function ContactWorkspace() {
     return lines.join('\n')
   }
 
+  const [fieldErrors, setFieldErrors] = useState<{ name?: boolean; phone?: boolean }>({})
+
+  const validateRequiredFields = () => {
+    const missingName = name.trim().length < 2
+    const phoneDigits = phone.replace(/\D/g, '')
+    const missingPhone = phoneDigits.length < 7
+
+    if (missingName || missingPhone) {
+      setFieldErrors({ name: missingName, phone: missingPhone })
+      const missingList = [
+        missingName ? 'Your Name' : null,
+        missingPhone ? 'a valid Phone / WhatsApp Number (at least 7 digits)' : null,
+      ]
+        .filter(Boolean)
+        .join(' and ')
+      setFeedback({
+        kind: 'error',
+        text: `Please enter ${missingList} before sending your inquiry.`,
+      })
+      return false
+    }
+
+    setFieldErrors({})
+    return true
+  }
+
   const handleWhatsAppSend = () => {
+    if (!validateRequiredFields()) return
     const text = buildCompleteInquiryText()
     const waUrl = `https://wa.me/919662474538?text=${encodeURIComponent(text)}`
     window.open(waUrl, '_blank', 'noopener,noreferrer')
@@ -62,6 +89,7 @@ function ContactWorkspace() {
 
   const handleEmailSend = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!validateRequiredFields()) return
     setSendingEmail(true)
     setFeedback(null)
 
@@ -177,31 +205,41 @@ function ContactWorkspace() {
                   : 'bg-emerald-50 border-emerald-300 text-emerald-950'
               }`}
             >
-              <CheckCircle2
-                className={`w-5 h-5 shrink-0 mt-0.5 ${
-                  feedback.kind === 'error' ? 'text-red-600' : 'text-emerald-600'
-                }`}
-              />
+              {feedback.kind === 'error' ? (
+                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-600" />
+              ) : (
+                <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-emerald-600" />
+              )}
               <p className="text-sm font-medium leading-relaxed">{feedback.text}</p>
             </div>
           )}
 
-          <form onSubmit={handleEmailSend} className="space-y-4">
+          <form noValidate onSubmit={handleEmailSend} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label
                   htmlFor="contact-name"
                   className="block text-xs font-semibold uppercase tracking-wider text-[#42536B] mb-1.5"
                 >
-                  Your Name
+                  Your Name <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="contact-name"
                   type="text"
+                  required
+                  aria-required="true"
+                  aria-invalid={fieldErrors.name ? 'true' : undefined}
                   value={name}
-                  onChange={e => setName(e.target.value)}
+                  onChange={e => {
+                    setName(e.target.value)
+                    if (fieldErrors.name) setFieldErrors(prev => ({ ...prev, name: false }))
+                  }}
                   placeholder="Enter your name"
-                  className="w-full rounded-xl border border-[#CBD8E8] bg-[#F7F9FC] px-4 py-2.5 text-sm text-[#0D1B33] focus:bg-white focus:border-[#05699F] focus:outline-none focus:ring-2 focus:ring-[#05699F]/20"
+                  className={`w-full rounded-xl border bg-[#F7F9FC] px-4 py-2.5 text-sm text-[#0D1B33] focus:bg-white focus:outline-none focus:ring-2 ${
+                    fieldErrors.name
+                      ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                      : 'border-[#CBD8E8] focus:border-[#05699F] focus:ring-[#05699F]/20'
+                  }`}
                 />
               </div>
               <div>
@@ -209,15 +247,25 @@ function ContactWorkspace() {
                   htmlFor="contact-phone"
                   className="block text-xs font-semibold uppercase tracking-wider text-[#42536B] mb-1.5"
                 >
-                  Phone / WhatsApp Number
+                  Phone / WhatsApp Number <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="contact-phone"
                   type="tel"
+                  required
+                  aria-required="true"
+                  aria-invalid={fieldErrors.phone ? 'true' : undefined}
                   value={phone}
-                  onChange={e => setPhone(e.target.value)}
+                  onChange={e => {
+                    setPhone(e.target.value)
+                    if (fieldErrors.phone) setFieldErrors(prev => ({ ...prev, phone: false }))
+                  }}
                   placeholder="+91 98..."
-                  className="w-full rounded-xl border border-[#CBD8E8] bg-[#F7F9FC] px-4 py-2.5 text-sm text-[#0D1B33] focus:bg-white focus:border-[#05699F] focus:outline-none focus:ring-2 focus:ring-[#05699F]/20"
+                  className={`w-full rounded-xl border bg-[#F7F9FC] px-4 py-2.5 text-sm text-[#0D1B33] focus:bg-white focus:outline-none focus:ring-2 ${
+                    fieldErrors.phone
+                      ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
+                      : 'border-[#CBD8E8] focus:border-[#05699F] focus:ring-[#05699F]/20'
+                  }`}
                 />
               </div>
               <div>
