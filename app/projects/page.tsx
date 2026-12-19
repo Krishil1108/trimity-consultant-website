@@ -20,7 +20,7 @@ type ProjectsOptionId = '1' | '2' | '3'
 const PROJECTS_OPTIONS: readonly ConceptOptionMeta<ProjectsOptionId>[] = [
   { id: '1', short: 'Option 1', name: '700 Dots' },
   { id: '2', short: 'Option 2', name: 'Drawing Register' },
-  { id: '3', short: 'Option 3', name: 'Rising Tower' },
+  { id: '3', short: 'Option 3', name: 'Photo Gallery' },
 ]
 
 export default function ProjectsPage() {
