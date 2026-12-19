@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 
 import Link from 'next/link'
 import { FIRM_EXPERIENCE, SERVICES_LIST, SERVICES_PAGE_COPY } from '@/config/services'
 import { ClosingCta, ProcessStrip, TickIcon, usePrefersReducedMotion } from './ServicesShared'
+import { ServiceScopeTree } from './ServiceScopeTree'
 import styles from './OneContinuousLine.module.css'
 
 type Pt = [number, number]
@@ -605,6 +606,8 @@ export default function OneContinuousLine() {
           <div ref={plugRef} className={styles.ctaPlugAnchor} aria-hidden="true" />
         </div>
       </div>
+
+      <ServiceScopeTree />
 
       <ClosingCta />
     </div>

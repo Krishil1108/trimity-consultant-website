@@ -3,7 +3,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { SHOWCASE_PROJECTS, RENDER_GALLERIES, PROJECTS_CONTENT } from '@/config/projects'
+import {
+  PROJECT_CATEGORIES,
+  PROJECT_CITIES,
+  PROJECTS_CONTENT,
+  RENDER_GALLERIES,
+  SHOWCASE_PROJECTS,
+} from '@/config/projects'
 import { COMPANY_CONFIG } from '@/config/company'
 import { usePrefersReducedMotion } from '@/components/shared/uiHelpers'
 import styles from './ProjectsRisingTower.module.css'
@@ -203,7 +209,23 @@ export default function ProjectsRisingTower() {
   const [manualOverrideFloor, setManualOverrideFloor] = useState<number | null>(null)
   const [isScrolling, setIsScrolling] = useState(false)
   const [previewIdx, setPreviewIdx] = useState(0)
-  const [galleryFloor, setGalleryFloor] = useState<TowerFloor | null>(null)
+  const [galleryModal, setGalleryModal] = useState<{ floor: TowerFloor; index: number } | null>(null)
+  const [categoryFilter, setCategoryFilter] = useState<string>('All')
+  const [cityFilter, setCityFilter] = useState<string>('All Cities')
+
+  const filteredFloors = useMemo(
+    () =>
+      floors.filter(f => {
+        const matchCat = categoryFilter === 'All' || f.sector === categoryFilter
+        const matchCity = cityFilter === 'All Cities' || f.city === cityFilter
+        return matchCat && matchCity
+      }),
+    [floors, categoryFilter, cityFilter]
+  )
+  const totalPhotosShown = useMemo(
+    () => filteredFloors.reduce((acc, f) => acc + f.gallery.length, 0),
+    [filteredFloors]
+  )
 
   const activeFloorIndex = manualOverrideFloor !== null ? manualOverrideFloor : scrollActiveFloor
   const activeFloor = activeFloorIndex !== null ? floors[activeFloorIndex] : null
@@ -510,7 +532,7 @@ export default function ProjectsRisingTower() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <button
                     type="button"
-                    onClick={() => setGalleryFloor(activeFloor)}
+                    onClick={() => setGalleryModal({ floor: activeFloor, index: 0 })}
                     className={`${styles.mono} text-xs uppercase px-4 py-2.5 bg-[#FF5B2E] text-white font-semibold hover:bg-[#e14f26] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white`}
                   >
                     View gallery ({activeFloor.gallery.length})
@@ -546,62 +568,159 @@ export default function ProjectsRisingTower() {
         </div>
       </div>
 
-      {/* Real Crawlable HTML Index Below Stage (SEO, Skip Link & No-JS Fallback) */}
+      {/* Full Interactive Category & Location Photo Gallery (Crawlable & Interactive) */}
       <section
         id="projects-crawlable-list"
         aria-labelledby="crawlable-sectors-heading"
         className="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20 border-t border-[#1E2636]"
       >
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <span className={`${styles.mono} text-xs uppercase text-[#FF5B2E]`}>
-              COMPLETE SECTOR REGISTER
+              COMPLETE PROJECT PHOTO GALLERY
             </span>
             <h2
               id="crawlable-sectors-heading"
               className={`${styles.displayHeading} text-3xl sm:text-4xl font-bold text-white mt-1`}
             >
-              Seven Sectors Across India &amp; Africa
+              All Projects by Category &amp; Location
             </h2>
+            <p className="text-sm text-[#9AA2B1] mt-1 max-w-2xl">
+              Explore all {COMPANY_CONFIG.projectsCountDisplay} delivered MEPF experience highlights across{' '}
+              {COMPANY_CONFIG.countries} countries — filter by sector or city and click any image to inspect full-screen.
+            </p>
           </div>
-          <p className="text-sm text-[#9AA2B1] max-w-md">
-            {COMPANY_CONFIG.projectsCountDisplay} projects delivered across {COMPANY_CONFIG.countries} countries ({COMPANY_CONFIG.yearsExperience} years experience).
-          </p>
+          <div className={`${styles.mono} text-xs text-[#9AA2B1] border border-[#283349] bg-[#141A24] px-3.5 py-2 shrink-0`}>
+            SHOWING <strong className="text-white">{totalPhotosShown}</strong> PHOTOS ACROSS{' '}
+            <strong className="text-[#FF5B2E]">{filteredFloors.length}</strong> SECTORS
+          </div>
         </div>
 
-        <ol className="divide-y divide-[#1E2636] border-y border-[#1E2636]">
-          {floors.map(floor => (
-            <li
-              key={floor.index}
-              className="py-5 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
-            >
-              <div className="flex items-start gap-4">
-                <span className={`${styles.mono} text-sm text-[#FF5B2E] font-semibold shrink-0 mt-1`}>
-                  {floor.codeLabel}
-                </span>
-                <div>
-                  <h3 className={`${styles.displayHeading} text-xl sm:text-2xl font-bold text-white`}>
-                    {floor.title}
-                  </h3>
-                  <p className="text-sm text-[#9AA2B1] mt-1 max-w-2xl">{floor.description}</p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <span className={`${styles.mono} text-xs text-white border border-[#283349] bg-[#141A24] px-3 py-1.5`}>
-                  {floor.sector} • {floor.city}
-                </span>
+        {/* Category & Location Interactive Filter Controls */}
+        <div className="space-y-3 mb-10 bg-[#12161F] border border-[#232B3D] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+            <span className={`${styles.mono} text-[11px] uppercase text-[#9AA2B1] mr-2`}>
+              Category:
+            </span>
+            {PROJECT_CATEGORIES.map(cat => {
+              const active = categoryFilter === cat
+              return (
                 <button
+                  key={cat}
                   type="button"
-                  onClick={() => setGalleryFloor(floor)}
-                  className={`${styles.mono} text-xs uppercase px-3.5 py-1.5 border border-[#3A4A70] bg-[#1C2333] text-white hover:border-[#FF5B2E] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF5B2E]`}
+                  aria-pressed={active}
+                  onClick={() => setCategoryFilter(cat)}
+                  className={`${styles.mono} text-xs uppercase px-3 py-1.5 border transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF5B2E] ${
+                    active
+                      ? 'bg-[#FF5B2E] border-[#FF5B2E] text-white font-semibold'
+                      : 'bg-[#1C2333] border-[#3A4A70] text-[#CBD5E1] hover:border-white'
+                  }`}
                 >
-                  Open {floor.renderLabel} →
+                  {cat}
                 </button>
-              </div>
-            </li>
-          ))}
-        </ol>
+              )
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#232B3D]" role="group" aria-label="Filter projects by city">
+            <span className={`${styles.mono} text-[11px] uppercase text-[#9AA2B1] mr-2`}>
+              Location:
+            </span>
+            {PROJECT_CITIES.map(city => {
+              const active = cityFilter === city
+              return (
+                <button
+                  key={city}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setCityFilter(city)}
+                  className={`${styles.mono} text-xs uppercase px-3 py-1 border transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF5B2E] ${
+                    active
+                      ? 'bg-white border-white text-[#0E1116] font-semibold'
+                      : 'bg-[#141A24] border-[#283349] text-[#9AA2B1] hover:border-[#3A4A70] hover:text-white'
+                  }`}
+                >
+                  {city}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Interactive Sector & City Photo Grids */}
+        {filteredFloors.length === 0 ? (
+          <div className="border border-[#283349] bg-[#141A24] p-10 text-center">
+            <p className="text-base text-white font-medium mb-3">
+              No project photos match {categoryFilter} in {cityFilter}.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setCategoryFilter('All')
+                setCityFilter('All Cities')
+              }}
+              className={`${styles.mono} text-xs uppercase px-4 py-2 bg-[#FF5B2E] text-white cursor-pointer`}
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-12">
+            {filteredFloors.map(floor => (
+              <article
+                key={floor.index}
+                className="border border-[#1E2636] bg-[#11151E] p-5 sm:p-7"
+              >
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-5 mb-6 border-b border-[#1E2636]">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5 mb-2">
+                      <span className={`${styles.mono} text-xs text-[#FF5B2E] font-semibold`}>
+                        {floor.codeLabel}
+                      </span>
+                      <span className={`${styles.mono} text-[11px] uppercase px-2.5 py-0.5 border border-[#3A4A70] bg-[#1C2333] text-white`}>
+                        {floor.sector}
+                      </span>
+                      <span className={`${styles.mono} text-[11px] uppercase px-2.5 py-0.5 border border-[#283349] bg-[#141A24] text-[#CBD5E1]`}>
+                        {floor.city}
+                      </span>
+                    </div>
+                    <h3 className={`${styles.displayHeading} text-2xl sm:text-3xl font-bold text-white`}>
+                      {floor.title}
+                    </h3>
+                    <p className="text-sm text-[#9AA2B1] mt-1.5 max-w-3xl">{floor.description}</p>
+                  </div>
+                  <span className={`${styles.mono} text-xs uppercase text-[#9AA2B1] shrink-0`}>
+                    {floor.renderLabel}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+                  {floor.gallery.map((src, imgIdx) => (
+                    <button
+                      key={`${src}-${imgIdx}`}
+                      type="button"
+                      onClick={() => setGalleryModal({ floor, index: imgIdx })}
+                      aria-label={`Open ${floor.title} (${floor.city}) photo ${imgIdx + 1} of ${floor.gallery.length}`}
+                      className="group relative aspect-[16/10] bg-[#0B0E13] border border-[#283349] hover:border-[#FF5B2E] overflow-hidden cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF5B2E]"
+                    >
+                      <Image
+                        src={src}
+                        alt={`${floor.title} in ${floor.city} — plate ${imgIdx + 1}`}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 240px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 bg-black/75 text-[10px] font-mono text-white opacity-80 group-hover:opacity-100">
+                        {String(imgIdx + 1).padStart(2, '0')}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Closing CTA */}
@@ -623,11 +742,11 @@ export default function ProjectsRisingTower() {
         </div>
       </section>
 
-      {galleryFloor && (
+      {galleryModal && (
         <TowerGalleryModal
-          floor={galleryFloor}
-          initialIndex={0}
-          onClose={() => setGalleryFloor(null)}
+          floor={galleryModal.floor}
+          initialIndex={galleryModal.index}
+          onClose={() => setGalleryModal(null)}
         />
       )}
     </div>
