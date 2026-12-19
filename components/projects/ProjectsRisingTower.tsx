@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ChevronLeft, ChevronRight, Pause, Play, Maximize2 } from 'lucide-react'
 import {
   PROJECT_CATEGORIES,
   PROJECT_CITIES,
@@ -11,6 +12,7 @@ import {
   SHOWCASE_PROJECTS,
 } from '@/config/projects'
 import { COMPANY_CONFIG } from '@/config/company'
+import { usePrefersReducedMotion } from '@/components/shared/uiHelpers'
 import styles from './ProjectsRisingTower.module.css'
 
 interface ProjectSectorGroup {
@@ -20,6 +22,7 @@ interface ProjectSectorGroup {
   sector: string
   city: string
   description: string
+  coverImage: string
   gallery: string[]
   renderLabel: string
 }
@@ -55,6 +58,7 @@ function buildSectorGroups(): ProjectSectorGroup[] {
       sector: proj.category,
       city: proj.city,
       description: proj.description,
+      coverImage: gallery[0] || proj.image,
       gallery,
       renderLabel,
     }
@@ -175,13 +179,30 @@ function GalleryLightboxModal({
 }
 
 export default function ProjectsRisingTower() {
+  const reducedMotion = usePrefersReducedMotion()
   const sectors = useMemo(() => buildSectorGroups(), [])
+
+  const [carouselIdx, setCarouselIdx] = useState(0)
+  const [autoPlay, setAutoPlay] = useState(true)
+  const [carouselPausedByHover, setCarouselPausedByHover] = useState(false)
+
   const [galleryModal, setGalleryModal] = useState<{
     group: ProjectSectorGroup
     index: number
   } | null>(null)
   const [categoryFilter, setCategoryFilter] = useState<string>('All')
   const [cityFilter, setCityFilter] = useState<string>('All Cities')
+
+  // Auto-carousel advancing cleanly every 3.5 seconds unless paused or reduced-motion
+  useEffect(() => {
+    if (reducedMotion || !autoPlay || carouselPausedByHover || galleryModal) return
+    const timer = window.setInterval(() => {
+      setCarouselIdx(i => (i + 1) % sectors.length)
+    }, 3500)
+    return () => window.clearInterval(timer)
+  }, [reducedMotion, autoPlay, carouselPausedByHover, galleryModal, sectors.length])
+
+  const activeSlide = sectors[carouselIdx] ?? sectors[0]
 
   const filteredSectors = useMemo(
     () =>
@@ -200,49 +221,170 @@ export default function ProjectsRisingTower() {
 
   return (
     <div className={styles.root}>
-      {/* Blue & White Portfolio Header + Stats */}
-      <header className="bg-gradient-to-br from-[#0D1B33] via-[#07446B] to-[#05699F] text-white border-b border-[#D4DFEC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      {/* Crisp Light Blueprint Header */}
+      <header className="bg-white border-b border-[#D4DFEC] bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:22px_22px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-3xl">
-            <span className={`${styles.mono} inline-block text-xs uppercase text-sky-200 mb-2`}>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF6FC] border border-[#05699F]/25 text-xs font-bold uppercase tracking-[0.16em] text-[#05699F] mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#05699F]" aria-hidden="true" />
               Portfolio Showcase • India &amp; Africa
             </span>
-            <h1 className={`${styles.displayHeading} text-3xl sm:text-5xl font-bold tracking-tight text-white`}>
+            <h1 className={`${styles.displayHeading} text-3xl sm:text-5xl font-bold tracking-tight text-[#0D1B33]`}>
               {PROJECTS_CONTENT.h1}
             </h1>
-            <p className="mt-3 text-base sm:text-lg text-sky-100 leading-relaxed">
+            <p className="mt-3 text-base sm:text-lg text-[#42536B] leading-relaxed">
               {PROJECTS_CONTENT.intro}
             </p>
           </div>
 
           <div className="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-            <div className="rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-center">
-              <div className={`${styles.displayHeading} text-2xl sm:text-3xl font-bold text-white`}>
+            <div className="rounded-2xl bg-[#F7F9FC] border border-[#D4DFEC] px-4 py-3.5 text-center shadow-xs">
+              <div className={`${styles.displayHeading} text-2xl sm:text-3xl font-bold text-[#05699F]`}>
                 {COMPANY_CONFIG.projectsCountDisplay}
               </div>
-              <div className="text-[11px] uppercase tracking-wider text-sky-200 mt-0.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#42536B] mt-0.5">
                 Projects
               </div>
             </div>
-            <div className="rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-center">
-              <div className={`${styles.displayHeading} text-2xl sm:text-3xl font-bold text-white`}>
+            <div className="rounded-2xl bg-[#F7F9FC] border border-[#D4DFEC] px-4 py-3.5 text-center shadow-xs">
+              <div className={`${styles.displayHeading} text-2xl sm:text-3xl font-bold text-[#0D1B33]`}>
                 {COMPANY_CONFIG.countries}
               </div>
-              <div className="text-[11px] uppercase tracking-wider text-sky-200 mt-0.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#42536B] mt-0.5">
                 Continents
               </div>
             </div>
-            <div className="rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-center">
-              <div className={`${styles.displayHeading} text-2xl sm:text-3xl font-bold text-white`}>
+            <div className="rounded-2xl bg-[#F7F9FC] border border-[#D4DFEC] px-4 py-3.5 text-center shadow-xs">
+              <div className={`${styles.displayHeading} text-2xl sm:text-3xl font-bold text-[#0D1B33]`}>
                 {COMPANY_CONFIG.yearsExperience}
               </div>
-              <div className="text-[11px] uppercase tracking-wider text-sky-200 mt-0.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#42536B] mt-0.5">
                 Years
               </div>
             </div>
           </div>
         </div>
       </header>
+
+      {/* Auto-Carousel Highlight Reel */}
+      <section
+        aria-label="Featured projects auto-carousel"
+        className="bg-[#F7F9FC] border-b border-[#D4DFEC] py-10 sm:py-12 px-4 sm:px-8"
+      >
+        <div
+          className="max-w-7xl mx-auto"
+          onMouseEnter={() => setCarouselPausedByHover(true)}
+          onMouseLeave={() => setCarouselPausedByHover(false)}
+          onFocusCapture={() => setCarouselPausedByHover(true)}
+          onBlurCapture={() => setCarouselPausedByHover(false)}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <span className={`${styles.mono} text-xs uppercase text-[#05699F] font-semibold`}>
+                Featured Sector Spotlight
+              </span>
+              <h2 className={`${styles.displayHeading} text-xl sm:text-2xl font-bold text-[#0D1B33]`}>
+                Interactive Project Highlight Reel
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setAutoPlay(prev => !prev)}
+                aria-pressed={autoPlay}
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold border border-[#CBD8E8] bg-white text-[#0D1B33] hover:border-[#05699F] cursor-pointer"
+              >
+                {autoPlay ? <Pause className="w-3.5 h-3.5 text-[#05699F]" /> : <Play className="w-3.5 h-3.5 text-[#05699F]" />}
+                <span>{autoPlay ? 'Auto-Playing' : 'Paused'}</span>
+              </button>
+              <button
+                type="button"
+                aria-label="Previous featured project"
+                onClick={() => setCarouselIdx(i => (i - 1 + sectors.length) % sectors.length)}
+                className="w-9 h-9 rounded-full border border-[#CBD8E8] bg-white flex items-center justify-center text-[#0D1B33] hover:border-[#05699F] hover:text-[#05699F] cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next featured project"
+                onClick={() => setCarouselIdx(i => (i + 1) % sectors.length)}
+                className="w-9 h-9 rounded-full border border-[#CBD8E8] bg-white flex items-center justify-center text-[#0D1B33] hover:border-[#05699F] hover:text-[#05699F] cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Main Carousel Frame */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl border border-[#D4DFEC] bg-white overflow-hidden shadow-md">
+            <div className="lg:col-span-8 relative aspect-[16/9] bg-[#EEF4FB]">
+              <Image
+                key={activeSlide.coverImage}
+                src={activeSlide.coverImage}
+                alt={`${activeSlide.title} in ${activeSlide.city}`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 850px"
+                className="object-cover transition-opacity duration-500"
+              />
+              <button
+                type="button"
+                onClick={() => setGalleryModal({ group: activeSlide, index: 0 })}
+                className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-[#0D1B33]/85 hover:bg-[#05699F] text-white text-xs font-semibold px-3.5 py-2 backdrop-blur-xs transition-colors cursor-pointer"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>Inspect Full Gallery ({activeSlide.gallery.length})</span>
+              </button>
+            </div>
+
+            <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className={`${styles.mono} text-xs font-bold text-[#05699F]`}>
+                    {activeSlide.codeLabel}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-[#EEF6FC] text-[#05699F] text-[11px] font-semibold">
+                    {activeSlide.city}
+                  </span>
+                </div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#42536B]">
+                  {activeSlide.sector}
+                </span>
+                <h3 className={`${styles.displayHeading} text-2xl sm:text-3xl font-bold text-[#0D1B33] mt-1`}>
+                  {activeSlide.title}
+                </h3>
+                <p className="mt-3 text-sm text-[#42536B] leading-relaxed">
+                  {activeSlide.description}
+                </p>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-[#E2ECF5]">
+                <div className="flex items-center justify-between text-xs text-[#42536B] mb-3">
+                  <span className="font-semibold text-[#0D1B33]">{activeSlide.renderLabel}</span>
+                  <span>Slide {carouselIdx + 1} of {sectors.length}</span>
+                </div>
+                <div className="grid grid-cols-7 gap-1.5" role="group" aria-label="Choose carousel slide">
+                  {sectors.map((s, idx) => (
+                    <button
+                      key={s.index}
+                      type="button"
+                      aria-label={`Show ${s.title}`}
+                      onClick={() => setCarouselIdx(idx)}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        idx === carouselIdx
+                          ? 'bg-[#05699F]'
+                          : 'bg-[#D4DFEC] hover:bg-[#9DB8D6]'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Full Interactive Category & Location Photo Gallery */}
       <section

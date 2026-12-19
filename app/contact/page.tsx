@@ -468,27 +468,39 @@ export default function Contact() {
     <main className="min-h-screen bg-[#F7F9FC] flex flex-col">
       <Navigation />
 
-      {/* Clean Architectural Blue Hero Band */}
-      <header className="pt-24 sm:pt-28 pb-12 sm:pb-14 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#0D1B33] via-[#07446B] to-[#05699F] text-white border-b border-[#D4DFEC]">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-sky-200 mb-2">
-              MEPF Engineering Consultancy
+      {/* Architectural Light Blueprint Hero */}
+      <header className="pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 bg-white border-b border-[#D4DFEC] bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:22px_22px]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF6FC] border border-[#05699F]/25 text-xs font-bold uppercase tracking-[0.16em] text-[#05699F] mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#05699F]" aria-hidden="true" />
+              MEPF Engineering Desk • Ahmedabad
             </span>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#0D1B33]">
               Get In Touch
             </h1>
-            <p className="mt-3 text-base sm:text-lg text-sky-100 leading-relaxed">
-              Share your project scope or connect directly with our engineering desk in Ahmedabad.
+            <p className="mt-3 text-base sm:text-lg text-[#42536B] leading-relaxed max-w-xl">
+              Share your building scope or consult directly with Trimity Consultants for Plumbing, HVAC, Electrical, and Fire Fighting design.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 text-xs font-medium text-sky-100">
-            <span className="px-3.5 py-2 rounded-xl bg-white/10 border border-white/20">
-              India &amp; Africa Projects
-            </span>
-            <span className="px-3.5 py-2 rounded-xl bg-white/10 border border-white/20">
-              Mon – Fri · 9:30 AM – 6:30 PM
-            </span>
+
+          <div className="lg:col-span-5 bg-[#F7F9FC] border border-[#D4DFEC] rounded-2xl p-5 sm:p-6 shadow-xs">
+            <div className="grid grid-cols-2 gap-4 text-sm">
+              <div className="bg-white border border-[#E2ECF5] rounded-xl p-3.5">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#05699F]">
+                  Consultation Hours
+                </span>
+                <span className="block font-semibold text-[#0D1B33] mt-1">Mon – Fri</span>
+                <span className="block text-xs text-[#42536B]">9:30 AM – 6:30 PM IST</span>
+              </div>
+              <div className="bg-white border border-[#E2ECF5] rounded-xl p-3.5">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#05699F]">
+                  Project Coverage
+                </span>
+                <span className="block font-semibold text-[#0D1B33] mt-1">India &amp; Africa</span>
+                <span className="block text-xs text-[#42536B]">700+ Delivered Projects</span>
+              </div>
+            </div>
           </div>
         </div>
       </header>
