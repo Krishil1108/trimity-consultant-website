@@ -1,0 +1,336 @@
+.root {
+  --rt-bg: #0e1116;
+  --rt-text: #ffffff;
+  --rt-muted: #9aa2b1;
+  --rt-accent: #ff5b2e;
+  --rt-accent-side: #c94420;
+  --rt-floor: #1c2333;
+  --rt-edge: #3a4a70;
+  --rt-display: var(--font-rt-display), 'Space Grotesk', system-ui, sans-serif;
+  --rt-mono: var(--font-rt-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  background-color: var(--rt-bg);
+  color: var(--rt-text);
+}
+
+.introBar {
+  border-bottom: 1px solid #1e2636;
+  background-color: #0b0e13;
+}
+
+.skipLink {
+  font-family: var(--rt-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rt-muted);
+  border: 1px solid #2b354b;
+  padding: 6px 12px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.skipLink:hover,
+.skipLink:focus-visible {
+  color: var(--rt-text);
+  border-color: var(--rt-accent);
+  outline: none;
+}
+
+.mono {
+  font-family: var(--rt-mono);
+  letter-spacing: 0.08em;
+}
+
+.displayHeading {
+  font-family: var(--rt-display);
+}
+
+/* 700vh sticky scroll track */
+.track {
+  position: relative;
+  height: 700vh;
+  background-color: var(--rt-bg);
+}
+
+.stage {
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 24px;
+  padding: 20px 32px 28px;
+  background: radial-gradient(circle at 30% 45%, #161d2b 0%, #0e1116 70%);
+}
+
+@media (min-width: 640px) {
+  .stage {
+    top: 80px;
+    height: calc(100vh - 80px);
+    padding: 28px 48px 32px;
+  }
+}
+
+@media (max-width: 900px) {
+  .stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 8px;
+    padding: 12px 16px 20px;
+    align-items: stretch;
+  }
+}
+
+/* 3D Scene & Tower */
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+  perspective-origin: 50% 35%;
+}
+
+.towerWrap {
+  transform-style: preserve-3d;
+  transform: scale(0.84);
+  transition: transform 120ms ease-out;
+}
+
+.tower {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  transform-style: preserve-3d;
+  transform: rotateX(62deg) rotateZ(var(--rz, -30deg));
+}
+
+@media (max-width: 759px) {
+  .towerWrap {
+    transform: translateY(-40px) scale(0.58);
+  }
+}
+
+/* Floor Box */
+.floor {
+  position: absolute;
+  inset: 0;
+  width: 300px;
+  height: 300px;
+  transform-style: preserve-3d;
+  transform: translateZ(calc((var(--floor-idx) - 3) * var(--gap, 28px))) translateX(0px);
+  transition: transform 0.5s ease-out;
+  cursor: pointer;
+}
+
+.floorWillChange {
+  will-change: transform;
+}
+
+.floorActive {
+  transform: translateZ(calc((var(--floor-idx) - 3) * var(--gap, 28px))) translateX(80px);
+}
+
+.topFace {
+  position: absolute;
+  inset: 0;
+  width: 300px;
+  height: 300px;
+  border: 1px solid var(--rt-edge);
+  background-color: var(--rt-floor);
+  overflow: hidden;
+  backface-visibility: hidden;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.floorActive .topFace {
+  border-color: var(--rt-accent);
+  box-shadow: 0 0 28px rgba(255, 91, 46, 0.35);
+}
+
+.topImageWrap {
+  position: absolute;
+  inset: 0;
+  opacity: 0.72;
+}
+
+.topGrid {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(14, 17, 22, 0.55);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 30px 30px;
+  transition: background-color 0.4s ease;
+}
+
+.floorActive .topGrid {
+  background-color: rgba(255, 91, 46, 0.52);
+}
+
+.floorTag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  right: 14px;
+  font-family: var(--rt-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Side faces (26px high, transform-origin 0 0) */
+.side {
+  position: absolute;
+  background-color: var(--rt-floor);
+  border: 1px solid var(--rt-edge);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.09) 0px,
+    rgba(255, 255, 255, 0.09) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.sideV {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.09) 0px,
+    rgba(255, 255, 255, 0.09) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+.floorActive .side {
+  background-color: var(--rt-accent-side);
+  border-color: var(--rt-accent);
+}
+
+.sideNorth {
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 26px;
+  transform-origin: 0 0;
+  transform: rotateX(-90deg);
+}
+
+.sideSouth {
+  top: 300px;
+  left: 0;
+  width: 300px;
+  height: 26px;
+  transform-origin: 0 0;
+  transform: rotateX(-90deg);
+}
+
+.sideWest {
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 300px;
+  transform-origin: 0 0;
+  transform: rotateY(90deg);
+}
+
+.sideEast {
+  top: 0;
+  left: 300px;
+  width: 26px;
+  height: 300px;
+  transform-origin: 0 0;
+  transform: rotateY(90deg);
+}
+
+/* Info Side Panel (Desktop right / Mobile bottom sheet) */
+.panel {
+  position: relative;
+  z-index: 10;
+  background: rgba(20, 25, 36, 0.94);
+  border: 1px solid #283349;
+  padding: 24px 26px;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 900px) {
+  .panel {
+    padding: 14px 16px;
+    max-height: 49vh;
+  }
+}
+
+.panelTitle {
+  font-family: var(--rt-display);
+  font-size: 44px;
+  line-height: 1.04;
+  font-weight: 700;
+  color: var(--rt-text);
+}
+
+@media (max-width: 759px) {
+  .panelTitle {
+    font-size: 30px;
+  }
+}
+
+.progressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background-color: #1c2333;
+  z-index: 20;
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--rt-accent);
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+}
+
+.previewFade {
+  transition: opacity 280ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 620px;
+  }
+  .tower {
+    transform: rotateX(62deg) rotateZ(-18deg);
+  }
+  .floor {
+    transition: none;
+    transform: translateZ(calc((var(--floor-idx) - 3) * 84px)) translateX(0px);
+  }
+  .floorActive {
+    transform: translateZ(calc((var(--floor-idx) - 3) * 84px)) translateX(48px);
+  }
+  .topFace,
+  .topGrid,
+  .side,
+  .previewFade {
+    transition: none;
+  }
+}

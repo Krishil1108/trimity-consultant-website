@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Barlow_Condensed, Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { Barlow_Condensed, IBM_Plex_Mono, Inter, Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import AIAssistant from '@/components/AIAssistant'
@@ -15,6 +15,18 @@ const trimitySansFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-t-sans',
+  display: 'swap',
+})
+const spaceGroteskFont = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-rt-display',
+  display: 'swap',
+})
+const ibmPlexMonoFont = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-rt-mono',
   display: 'swap',
 })
 
@@ -191,7 +203,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${trimityDisplayFont.variable} ${trimitySansFont.variable}`}>
+    <html
+      lang="en"
+      className={`${trimityDisplayFont.variable} ${trimitySansFont.variable} ${spaceGroteskFont.variable} ${ibmPlexMonoFont.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
