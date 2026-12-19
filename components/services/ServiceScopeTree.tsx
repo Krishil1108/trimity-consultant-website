@@ -7,7 +7,6 @@ import { FIRM_EXPERIENCE } from '@/config/services'
 import { TickIcon } from './ServicesShared'
 import tokens from './tokens.module.css'
 
-type ServiceChoice = 'mechanical' | 'electrical' | 'plumbing' | 'all'
 type DisciplineKey = 'mechanical' | 'electrical' | 'plumbing'
 type PropertyChoice = 'commercial' | 'industrial' | 'general'
 
@@ -35,19 +34,6 @@ interface PlumbingPerson {
   tier: PropertyChoice
 }
 
-const SERVICE_OPTIONS: { key: ServiceChoice; label: string; shortTag: string; accent?: string }[] = [
-  { key: 'mechanical', label: 'Mechanical (M)', shortTag: 'HVAC & Ventilation', accent: '#2F7FD1' },
-  { key: 'electrical', label: 'Electrical (E)', shortTag: 'Power, HT/LT & ELV', accent: '#E8A317' },
-  { key: 'plumbing', label: 'Plumbing (P)', shortTag: 'In-House Core Team', accent: '#159A7A' },
-  { key: 'all', label: 'All 3 Combined (MEP)', shortTag: 'Unified Coordination', accent: '#05699F' },
-]
-
-const PROPERTY_OPTIONS: { key: PropertyChoice; label: string; hint: string }[] = [
-  { key: 'commercial', label: 'Commercial', hint: 'Offices, retail, hospitality & towers' },
-  { key: 'industrial', label: 'Industrial', hint: 'Factories, utilities & process plants' },
-  { key: 'general', label: 'General', hint: 'Bungalows, residential & mixed developments' },
-]
-
 const DISCIPLINES: DisciplineMeta[] = [
   {
     key: 'mechanical',
@@ -62,23 +48,41 @@ const DISCIPLINES: DisciplineMeta[] = [
   {
     key: 'electrical',
     code: 'E',
-    title: 'Electrical Systems',
-    subtitle: 'HT/LT substations, DG backup & ELV',
+    title: 'Electrical Main Board',
+    subtitle: 'HT/LT switchboard, DG backup & ELV circuits',
     teamBadge: 'Expert Associates',
     accent: '#E8A317',
-    tintBg: 'rgba(232, 163, 23, 0.09)',
+    tintBg: 'rgba(232, 163, 23, 0.1)',
     badgeBg: 'rgba(232, 163, 23, 0.18)',
   },
   {
     key: 'plumbing',
     code: 'P',
     title: 'Plumbing & Sanitation',
-    subtitle: 'Water supply, drainage, STP & rainwater systems',
+    subtitle: 'Water supply, drainage, STP & rainwater lines',
     teamBadge: 'In-House Core Team',
     accent: '#159A7A',
     tintBg: 'rgba(21, 154, 122, 0.08)',
     badgeBg: 'rgba(21, 154, 122, 0.15)',
   },
+]
+
+const DISCIPLINE_SHORT_LABEL: Record<DisciplineKey, string> = {
+  mechanical: 'Mechanical',
+  electrical: 'Electrical',
+  plumbing: 'Plumbing',
+}
+
+const SERVICE_TOGGLES: { key: DisciplineKey; label: string; shortTag: string; accent: string }[] = [
+  { key: 'mechanical', label: 'Mechanical (M)', shortTag: 'HVAC Ducting & Ventilation', accent: '#2F7FD1' },
+  { key: 'electrical', label: 'Electrical (E)', shortTag: 'Switchboards, Power & ELV', accent: '#E8A317' },
+  { key: 'plumbing', label: 'Plumbing (P)', shortTag: 'Pipes, Valves & Core Team', accent: '#159A7A' },
+]
+
+const PROPERTY_OPTIONS: { key: PropertyChoice; label: string; hint: string; breakerCode: string }[] = [
+  { key: 'commercial', label: 'Commercial', hint: 'Offices, retail, hospitality & towers', breakerCode: 'MCB-C1' },
+  { key: 'industrial', label: 'Industrial', hint: 'Factories, utilities & process plants', breakerCode: 'MCB-I2' },
+  { key: 'general', label: 'General', hint: 'Bungalows, residential & mixed developments', breakerCode: 'MCB-G3' },
 ]
 
 const ASSOCIATE_SPECIALISTS: Record<
@@ -88,7 +92,7 @@ const ASSOCIATE_SPECIALISTS: Record<
   mechanical: {
     commercial: {
       leadRole: 'Commercial Expert Associate',
-      scopeSummary: 'Chiller plants, VRF zoning, AHU routing & basement smoke ventilation.',
+      scopeSummary: 'Chiller plants, VRF zoning, AHU ducting & basement smoke ventilation.',
     },
     industrial: {
       leadRole: 'Industrial Expert Associate',
@@ -159,7 +163,7 @@ const TRUST_PILLARS = [
     tag: 'Why Trimity',
     accent: '#05699F',
     title: 'Single-Point Cross-Discipline Coordination',
-    body: 'Whether you choose Mechanical, Electrical, Plumbing alone, or all three combined, Trimity manages the master coordination—aligning ducts, cable trays, shafts, and pipe slopes so nothing clashes on site.',
+    body: 'Whether you choose one discipline, any dual combination like Mechanical + Plumbing, or all three together, Trimity manages master coordination—aligning ducts, switchboard risers, and piping so nothing clashes on site.',
   },
   {
     code: '02',
@@ -181,13 +185,8 @@ function DisciplineIcon({ kind, color }: { kind: DisciplineKey; color: string })
   if (kind === 'mechanical') {
     return (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M4 8h11a3 3 0 1 0-3-3M4 12h14a3 3 0 1 1-3 3M4 16h8"
-          stroke={color}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <rect x="3" y="6" width="18" height="12" rx="2" stroke={color} strokeWidth="1.8" />
+        <path d="M8 6v12M16 6v12M10 12h4" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
       </svg>
     )
   }
@@ -207,28 +206,60 @@ function DisciplineIcon({ kind, color }: { kind: DisciplineKey; color: string })
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d="M12 2.5C12 2.5 6 9.2 6 14a6 6 0 0 0 12 0c0-4.8-6-11.5-6-11.5z"
+        d="M5 17V9a4 4 0 0 1 4-4h6M19 7v8a4 4 0 0 1-4 4H9"
         stroke={color}
         strokeWidth="2"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
+      <circle cx="12" cy="5" r="2" fill={color} />
     </svg>
   )
 }
 
+function CornerScrews({ dark = false }: { dark?: boolean }) {
+  const fill = dark ? '#64748B' : '#94A3B8'
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="absolute top-2.5 left-2.5 w-2 h-2 rounded-full border border-black/15"
+        style={{ backgroundColor: fill }}
+      />
+      <span
+        aria-hidden="true"
+        className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full border border-black/15"
+        style={{ backgroundColor: fill }}
+      />
+    </>
+  )
+}
+
 export function ServiceScopeTree() {
-  const [selectedService, setSelectedService] = useState<ServiceChoice>('mechanical')
+  const [selectedDisciplines, setSelectedDisciplines] = useState<DisciplineKey[]>(['mechanical'])
   const [selectedProperty, setSelectedProperty] = useState<PropertyChoice>('commercial')
 
-  const isDisciplineActive = (key: DisciplineKey) =>
-    selectedService === 'all' || selectedService === key
-
+  const isDisciplineActive = (key: DisciplineKey) => selectedDisciplines.includes(key)
+  const isAllThreeSelected = selectedDisciplines.length === 3
   const isTierActive = (discipline: DisciplineKey, property: PropertyChoice) =>
     isDisciplineActive(discipline) && selectedProperty === property
 
-  const activeServiceLabel =
-    SERVICE_OPTIONS.find((opt) => opt.key === selectedService)?.label ?? 'Mechanical (M)'
+  const toggleDiscipline = (key: DisciplineKey) => {
+    setSelectedDisciplines((prev) => {
+      if (prev.includes(key)) {
+        if (prev.length === 1) return prev
+        return prev.filter((item) => item !== key)
+      }
+      const next = [...prev, key]
+      const order: DisciplineKey[] = ['mechanical', 'electrical', 'plumbing']
+      return order.filter((k) => next.includes(k))
+    })
+  }
+
+  const selectAllThree = () => {
+    setSelectedDisciplines(['mechanical', 'electrical', 'plumbing'])
+  }
+
+  const activeScopeSummary = selectedDisciplines.map((k) => DISCIPLINE_SHORT_LABEL[k]).join(' + ')
   const activePropertyLabel =
     PROPERTY_OPTIONS.find((opt) => opt.key === selectedProperty)?.label ?? 'Commercial'
 
@@ -237,6 +268,10 @@ export function ServiceScopeTree() {
     industrial: PLUMBING_TEAM.filter((p) => p.tier === 'industrial'),
     general: PLUMBING_TEAM.filter((p) => p.tier === 'general'),
   }
+
+  const mechActive = isDisciplineActive('mechanical')
+  const elecActive = isDisciplineActive('electrical')
+  const plumbActive = isDisciplineActive('plumbing')
 
   return (
     <section
@@ -253,33 +288,39 @@ export function ServiceScopeTree() {
             id="scope-flowchart-heading"
             className={`${tokens.svcDisplay} text-3xl sm:text-4xl lg:text-[44px] leading-[1.1] font-bold tracking-tight text-[var(--svc-brand-navy)]`}
           >
-            Choose Your Service &amp; Specialist Team
+            Build Your MEP Combination &amp; Team
           </h2>
           <p className="mt-3 text-base sm:text-lg text-[var(--svc-ink-muted)] leading-relaxed">
-            Select the service discipline and property category below. The active path highlights
-            automatically across Trimity&apos;s coordinated delivery tree.
+            Pick any single service, combine disciplines such as{' '}
+            <strong className="font-semibold text-[var(--svc-ink)]">Mechanical + Plumbing</strong>,
+            or select all three. Toggle disciplines below to light up your custom routing tree.
           </p>
         </div>
 
-        {/* Selector Controls */}
+        {/* Two-Step Multi-Select Control Deck */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-[var(--svc-surface)] border border-[var(--svc-border)] rounded-2xl p-5 sm:p-6 shadow-sm mb-8">
           <div className="lg:col-span-7">
-            <span className="block text-xs font-semibold tracking-[0.14em] uppercase text-[var(--svc-ink-muted)] mb-3">
-              01 · What kind of service do you want?
-            </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span className="text-xs font-semibold tracking-[0.14em] uppercase text-[var(--svc-ink-muted)]">
+                01 · What services do you want? (Pick 1, 2, or all 3)
+              </span>
+              <span className="text-[11px] font-medium text-[var(--svc-brand-blue)]">
+                Multi-select active
+              </span>
+            </div>
             <div
               className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
               role="group"
-              aria-label="Select service discipline"
+              aria-label="Toggle service disciplines"
             >
-              {SERVICE_OPTIONS.map((opt) => {
-                const active = selectedService === opt.key
+              {SERVICE_TOGGLES.map((opt) => {
+                const active = isDisciplineActive(opt.key)
                 return (
                   <button
                     key={opt.key}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setSelectedService(opt.key)}
+                    onClick={() => toggleDiscipline(opt.key)}
                     className={`relative text-left px-4 py-3 rounded-xl border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--svc-focus)] focus-visible:ring-offset-2 ${
                       active
                         ? 'bg-[var(--svc-brand-navy)] border-[var(--svc-brand-navy)] text-white shadow-sm'
@@ -289,10 +330,15 @@ export function ServiceScopeTree() {
                     <div className="flex items-center justify-between gap-2">
                       <span className="block text-sm font-bold tracking-tight">{opt.label}</span>
                       <span
-                        className="w-2.5 h-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: opt.accent }}
+                        className="inline-flex items-center justify-center w-5 h-5 rounded-md border text-white shrink-0"
+                        style={{
+                          backgroundColor: active ? opt.accent : 'transparent',
+                          borderColor: active ? opt.accent : '#CBD5E1',
+                        }}
                         aria-hidden="true"
-                      />
+                      >
+                        {active && <TickIcon color="#FFFFFF" size={12} />}
+                      </span>
                     </div>
                     <span
                       className={`block text-xs mt-0.5 ${
@@ -304,6 +350,35 @@ export function ServiceScopeTree() {
                   </button>
                 )
               })}
+
+              {/* Quick "All 3 Combined" button */}
+              <button
+                type="button"
+                aria-pressed={isAllThreeSelected}
+                onClick={selectAllThree}
+                className={`relative text-left px-4 py-3 rounded-xl border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--svc-focus)] focus-visible:ring-offset-2 ${
+                  isAllThreeSelected
+                    ? 'bg-[var(--svc-brand-blue)] border-[var(--svc-brand-blue)] text-white shadow-sm'
+                    : 'bg-[var(--svc-paper)] border-[var(--svc-border)] text-[var(--svc-ink)] hover:border-[var(--svc-brand-blue)]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="block text-sm font-bold tracking-tight">All 3 Combined (MEP)</span>
+                  <span
+                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                      isAllThreeSelected ? 'bg-white' : 'bg-[var(--svc-brand-blue)]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </div>
+                <span
+                  className={`block text-xs mt-0.5 ${
+                    isAllThreeSelected ? 'text-sky-100' : 'text-[var(--svc-ink-muted)]'
+                  }`}
+                >
+                  Full M + E + P Coordination
+                </span>
+              </button>
             </div>
           </div>
 
@@ -348,20 +423,20 @@ export function ServiceScopeTree() {
           </div>
         </div>
 
-        {/* Visual Blueprint Flowchart Canvas */}
+        {/* Visual MEP Blueprint Flowchart Canvas */}
         <div className="rounded-2xl border border-[var(--svc-border)] bg-[var(--svc-paper)] bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px] p-4 sm:p-7 shadow-sm">
-          {/* Active Path Status Pill */}
+          {/* Active Combination Pill */}
           <div aria-live="polite" className="flex justify-center mb-5">
             <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-[var(--svc-brand-navy)] text-white px-4 py-1.5 text-xs font-medium shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
               <span>Active Scope:</span>
               <strong className="font-semibold">
-                {activeServiceLabel} → {activePropertyLabel}
+                {activeScopeSummary} → {activePropertyLabel}
               </strong>
             </div>
           </div>
 
-          {/* Root Coordinator Card */}
+          {/* Root Trimity Coordinator Box */}
           <div className="flex justify-center">
             <div className="relative w-full max-w-md rounded-2xl bg-[var(--svc-surface)] border-2 border-[var(--svc-brand-navy)] px-6 py-4 text-center shadow-md">
               <span className="inline-block text-[11px] font-bold tracking-[0.16em] uppercase text-[var(--svc-brand-blue)]">
@@ -371,140 +446,207 @@ export function ServiceScopeTree() {
                 Trimity Consultants
               </p>
               <p className="text-xs text-[var(--svc-ink-muted)] mt-1">
-                One coordinated engineering blueprint across all selected systems
+                One coordinated engineering blueprint across your chosen combination
               </p>
-              {/* Bottom connector port */}
-              <span
+              {/* Bottom multi-service header ports */}
+              <div
                 aria-hidden="true"
-                className="hidden lg:block absolute left-1/2 -bottom-2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--svc-brand-navy)] border-2 border-white shadow"
-              />
+                className="hidden lg:flex items-center justify-center gap-3 absolute left-1/2 -bottom-2.5 -translate-x-1/2 bg-white px-2.5 py-0.5 rounded-full border border-[var(--svc-brand-navy)] shadow-sm"
+              >
+                <span
+                  className="w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: mechActive ? '#2F7FD1' : '#CBD5E1' }}
+                />
+                <span
+                  className="w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: elecActive ? '#E8A317' : '#CBD5E1' }}
+                />
+                <span
+                  className="w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: plumbActive ? '#159A7A' : '#CBD5E1' }}
+                />
+              </div>
             </div>
           </div>
 
-          {/* Smooth Cubic-Bezier SVG Trunk Wires (Desktop) */}
-          <div className="hidden lg:block h-16 w-full" aria-hidden="true">
-            <svg viewBox="0 0 1200 72" preserveAspectRatio="none" className="w-full h-full overflow-visible">
-              {/* Mechanical curve */}
-              {isDisciplineActive('mechanical') && (
+          {/* Discipline-Specific Engineering Connectors (Desktop SVG) */}
+          <div className="hidden lg:block h-24 w-full" aria-hidden="true">
+            <svg viewBox="0 0 1200 100" preserveAspectRatio="none" className="w-full h-full overflow-visible">
+              {/* 1. MECHANICAL CONNECTOR: Rectangular HVAC Air Duct + Flange Rings + Airflow Chevrons */}
+              <g opacity={mechActive ? 1 : 0.42}>
+                {/* Outer duct casing */}
                 <path
-                  d="M 600 0 C 600 38, 190 22, 190 72"
+                  d="M 565 4 L 565 28 L 190 28 L 190 96"
                   fill="none"
-                  stroke="#2F7FD1"
-                  strokeWidth="8"
-                  strokeOpacity="0.16"
+                  stroke={mechActive ? '#2F7FD1' : '#94A3B8'}
+                  strokeWidth="14"
+                  strokeLinejoin="miter"
+                  strokeOpacity={mechActive ? 0.18 : 0.14}
                 />
-              )}
-              <path
-                d="M 600 0 C 600 38, 190 22, 190 72"
-                fill="none"
-                stroke={isDisciplineActive('mechanical') ? '#2F7FD1' : '#94A3B8'}
-                strokeWidth={isDisciplineActive('mechanical') ? '2.75' : '1.5'}
-                strokeDasharray={isDisciplineActive('mechanical') ? undefined : '5 5'}
-              />
-
-              {/* Electrical stem */}
-              {isDisciplineActive('electrical') && (
+                {/* Top & bottom duct sheet-metal rails */}
                 <path
-                  d="M 600 0 L 600 72"
+                  d="M 565 4 L 565 28 L 190 28 L 190 96"
                   fill="none"
-                  stroke="#E8A317"
-                  strokeWidth="8"
-                  strokeOpacity="0.18"
+                  stroke={mechActive ? '#2F7FD1' : '#94A3B8'}
+                  strokeWidth="2.5"
+                  strokeDasharray={mechActive ? undefined : '5 5'}
                 />
-              )}
-              <path
-                d="M 600 0 L 600 72"
-                fill="none"
-                stroke={isDisciplineActive('electrical') ? '#E8A317' : '#94A3B8'}
-                strokeWidth={isDisciplineActive('electrical') ? '2.75' : '1.5'}
-                strokeDasharray={isDisciplineActive('electrical') ? undefined : '5 5'}
-              />
-
-              {/* Plumbing curve */}
-              {isDisciplineActive('plumbing') && (
+                {/* Duct flange brackets along horizontal & vertical run */}
+                <rect x="355" y="18" width="8" height="20" rx="1" fill="#FFFFFF" stroke={mechActive ? '#2F7FD1' : '#94A3B8'} strokeWidth="2" />
+                <rect x="465" y="18" width="8" height="20" rx="1" fill="#FFFFFF" stroke={mechActive ? '#2F7FD1' : '#94A3B8'} strokeWidth="2" />
+                <rect x="180" y="54" width="20" height="8" rx="1" fill="#FFFFFF" stroke={mechActive ? '#2F7FD1' : '#94A3B8'} strokeWidth="2" />
+                {/* Airflow direction vane */}
                 <path
-                  d="M 600 0 C 600 38, 1010 22, 1010 72"
+                  d="M 275 23 L 267 28 L 275 33 M 185 74 L 190 81 L 195 74"
                   fill="none"
-                  stroke="#159A7A"
-                  strokeWidth="8"
-                  strokeOpacity="0.16"
+                  stroke={mechActive ? '#2F7FD1' : '#94A3B8'}
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
-              )}
-              <path
-                d="M 600 0 C 600 38, 1010 22, 1010 72"
-                fill="none"
-                stroke={isDisciplineActive('plumbing') ? '#159A7A' : '#94A3B8'}
-                strokeWidth={isDisciplineActive('plumbing') ? '2.75' : '1.5'}
-                strokeDasharray={isDisciplineActive('plumbing') ? undefined : '5 5'}
-              />
+                {/* Duct collar plugging into Mechanical box */}
+                <rect x="166" y="90" width="48" height="10" rx="2" fill={mechActive ? '#2F7FD1' : '#CBD5E1'} />
+              </g>
 
-              {/* Terminal junction dots */}
-              <circle
-                cx="190"
-                cy="70"
-                r="5"
-                fill={isDisciplineActive('mechanical') ? '#2F7FD1' : '#CBD5E1'}
-              />
-              <circle
-                cx="600"
-                cy="70"
-                r="5"
-                fill={isDisciplineActive('electrical') ? '#E8A317' : '#CBD5E1'}
-              />
-              <circle
-                cx="1010"
-                cy="70"
-                r="5"
-                fill={isDisciplineActive('plumbing') ? '#159A7A' : '#CBD5E1'}
-              />
+              {/* 2. ELECTRICAL CONNECTOR: Armored Conduit / Busbar + Gland Collar + Switchboard Lugs */}
+              <g opacity={elecActive ? 1 : 0.42}>
+                <line
+                  x1="600"
+                  y1="4"
+                  x2="600"
+                  y2="96"
+                  stroke={elecActive ? '#E8A317' : '#94A3B8'}
+                  strokeWidth="10"
+                  strokeOpacity={elecActive ? 0.22 : 0.14}
+                />
+                <line
+                  x1="600"
+                  y1="4"
+                  x2="600"
+                  y2="96"
+                  stroke={elecActive ? '#D97706' : '#94A3B8'}
+                  strokeWidth="2.75"
+                  strokeDasharray={elecActive ? undefined : '4 4'}
+                />
+                {/* Ribbed cable gland / transformer junction */}
+                <rect x="588" y="34" width="24" height="16" rx="3" fill="#1E293B" stroke={elecActive ? '#E8A317' : '#94A3B8'} strokeWidth="2" />
+                <line x1="592" y1="39" x2="608" y2="39" stroke={elecActive ? '#FBBF24' : '#94A3B8'} strokeWidth="1.5" />
+                <line x1="592" y1="45" x2="608" y2="45" stroke={elecActive ? '#FBBF24' : '#94A3B8'} strokeWidth="1.5" />
+                {/* 3-phase R-Y-B style busbar terminal block entering main switchboard */}
+                <rect x="576" y="88" width="48" height="12" rx="2" fill="#0F172A" stroke={elecActive ? '#E8A317' : '#94A3B8'} strokeWidth="1.8" />
+                <circle cx="587" cy="94" r="2.5" fill={elecActive ? '#EF4444' : '#94A3B8'} />
+                <circle cx="600" cy="94" r="2.5" fill={elecActive ? '#FACC15' : '#94A3B8'} />
+                <circle cx="613" cy="94" r="2.5" fill={elecActive ? '#38BDF8' : '#94A3B8'} />
+              </g>
+
+              {/* 3. PLUMBING CONNECTOR: Rounded Supply Pipe + Couplings + Gate Valve Wheel */}
+              <g opacity={plumbActive ? 1 : 0.42}>
+                {/* Pipe wall & core */}
+                <path
+                  d="M 635 4 L 635 34 Q 635 48 649 48 L 996 48 Q 1010 48 1010 62 L 1010 96"
+                  fill="none"
+                  stroke={plumbActive ? '#159A7A' : '#94A3B8'}
+                  strokeWidth="12"
+                  strokeLinecap="round"
+                  strokeOpacity={plumbActive ? 0.2 : 0.14}
+                />
+                <path
+                  d="M 635 4 L 635 34 Q 635 48 649 48 L 996 48 Q 1010 48 1010 62 L 1010 96"
+                  fill="none"
+                  stroke={plumbActive ? '#159A7A' : '#94A3B8'}
+                  strokeWidth="3.2"
+                  strokeDasharray={plumbActive ? undefined : '6 5'}
+                  strokeLinecap="round"
+                />
+                {/* Pipe sleeve couplings */}
+                <rect x="742" y="40" width="12" height="16" rx="3" fill="#FFFFFF" stroke={plumbActive ? '#159A7A' : '#94A3B8'} strokeWidth="2" />
+                <rect x="912" y="40" width="12" height="16" rx="3" fill="#FFFFFF" stroke={plumbActive ? '#159A7A' : '#94A3B8'} strokeWidth="2" />
+                {/* Gate Valve Handle Assembly */}
+                <line x1="832" y1="30" x2="832" y2="48" stroke={plumbActive ? '#0F766E' : '#94A3B8'} strokeWidth="2.5" />
+                <ellipse cx="832" cy="27" rx="14" ry="4.5" fill={plumbActive ? '#D93A36' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.2" />
+                {/* Water drop indicator & Pipe flange into Plumbing box */}
+                <circle cx="1010" cy="75" r="3" fill={plumbActive ? '#159A7A' : '#94A3B8'} />
+                <rect x="986" y="90" width="48" height="10" rx="3" fill={plumbActive ? '#159A7A' : '#CBD5E1'} />
+              </g>
             </svg>
           </div>
 
-          {/* Mobile Vertical Connector */}
-          <div className="lg:hidden flex flex-col items-center py-2" aria-hidden="true">
-            <div className="w-0.5 h-5 bg-[var(--svc-brand-navy)]" />
-            <div className="w-2.5 h-2.5 rounded-full bg-[var(--svc-brand-navy)]" />
+          {/* Mobile Vertical Conduit Strip */}
+          <div className="lg:hidden flex justify-center gap-6 py-3" aria-hidden="true">
+            <div className="flex flex-col items-center">
+              <div className="w-1.5 h-4 rounded-sm" style={{ backgroundColor: mechActive ? '#2F7FD1' : '#CBD5E1' }} />
+              <span className="text-[10px] font-bold text-[#2F7FD1] mt-0.5">M</span>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="w-1.5 h-4 rounded-sm" style={{ backgroundColor: elecActive ? '#E8A317' : '#CBD5E1' }} />
+              <span className="text-[10px] font-bold text-[#D97706] mt-0.5">E</span>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="w-1.5 h-4 rounded-sm" style={{ backgroundColor: plumbActive ? '#159A7A' : '#CBD5E1' }} />
+              <span className="text-[10px] font-bold text-[#159A7A] mt-0.5">P</span>
+            </div>
           </div>
 
-          {/* 3 Discipline Tree Columns */}
+          {/* 3 Themed Engineering Columns */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             {DISCIPLINES.map((disc) => {
               const branchActive = isDisciplineActive(disc.key)
+              const isElectrical = disc.key === 'electrical'
+              const isPlumbing = disc.key === 'plumbing'
+              const isMechanical = disc.key === 'mechanical'
 
               return (
                 <div
                   key={disc.key}
                   data-discipline-branch={disc.key}
                   data-branch-active={branchActive ? 'true' : 'false'}
-                  className={`rounded-2xl border bg-[var(--svc-surface)] overflow-hidden transition-all duration-200 ${
-                    branchActive
-                      ? 'shadow-lg'
-                      : 'opacity-55 border-[var(--svc-border)]'
+                  className={`relative rounded-2xl border overflow-hidden transition-all duration-200 ${
+                    isElectrical
+                      ? branchActive
+                        ? 'bg-[#111827] text-white shadow-xl'
+                        : 'bg-[#1E293B] text-slate-300 opacity-60 border-slate-700'
+                      : branchActive
+                        ? 'bg-[var(--svc-surface)] shadow-lg'
+                        : 'bg-[var(--svc-surface)] opacity-55 border-[var(--svc-border)]'
                   }`}
                   style={{
                     borderColor: branchActive ? disc.accent : undefined,
                   }}
                 >
+                  {/* Switchboard corner screws for Electrical */}
+                  {isElectrical && <CornerScrews dark />}
+
                   {/* Top Accent Strip */}
                   <div
-                    className="h-1.5 w-full"
+                    className="h-2 w-full"
                     style={{
-                      backgroundColor: branchActive ? disc.accent : '#CBD5E1',
+                      backgroundColor: branchActive ? disc.accent : isElectrical ? '#475569' : '#CBD5E1',
                     }}
                   />
 
-                  {/* Discipline Header */}
+                  {/* Column Header (Clickable toggle) */}
                   <button
                     type="button"
-                    onClick={() => setSelectedService(disc.key)}
-                    className="w-full text-left px-5 py-4 border-b border-[var(--svc-border)] flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--svc-focus)]"
+                    aria-pressed={branchActive}
+                    onClick={() => toggleDiscipline(disc.key)}
+                    className={`w-full text-left px-5 py-4 border-b flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--svc-focus)] ${
+                      isElectrical
+                        ? 'border-slate-700/80'
+                        : 'border-[var(--svc-border)]'
+                    }`}
                     style={{
-                      backgroundColor: branchActive ? disc.tintBg : 'transparent',
+                      backgroundColor: branchActive
+                        ? isElectrical
+                          ? 'rgba(232, 163, 23, 0.14)'
+                          : disc.tintBg
+                        : 'transparent',
                     }}
                   >
                     <span
                       className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                      style={{ backgroundColor: disc.badgeBg }}
+                      style={{
+                        backgroundColor: isElectrical ? 'rgba(232, 163, 23, 0.2)' : disc.badgeBg,
+                      }}
                     >
                       <DisciplineIcon kind={disc.key} color={disc.accent} />
                     </span>
@@ -512,170 +654,305 @@ export function ServiceScopeTree() {
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className="text-[11px] font-bold tracking-[0.12em] uppercase"
-                          style={{ color: disc.accent }}
+                          style={{ color: isElectrical ? '#FBBF24' : disc.accent }}
                         >
-                          {disc.teamBadge}
+                          {isElectrical ? 'Main Distribution Panel' : disc.teamBadge}
                         </span>
+                        {/* Switchboard LED / Status lamp */}
                         <span
-                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase"
                           style={{
-                            backgroundColor: branchActive ? disc.accent : '#CBD5E1',
+                            color: branchActive
+                              ? isElectrical
+                                ? '#4ADE80'
+                                : disc.accent
+                              : '#94A3B8',
                           }}
-                          aria-hidden="true"
-                        />
+                        >
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                            style={{
+                              backgroundColor: branchActive
+                                ? isElectrical
+                                  ? '#22C55E'
+                                  : disc.accent
+                                : '#64748B',
+                              boxShadow:
+                                branchActive && isElectrical ? '0 0 8px #22C55E' : undefined,
+                            }}
+                            aria-hidden="true"
+                          />
+                          {isElectrical ? (branchActive ? 'ON' : 'OFF') : ''}
+                        </span>
                       </div>
                       <h3
-                        className={`${tokens.svcDisplay} text-xl font-bold text-[var(--svc-ink)] mt-0.5`}
+                        className={`${tokens.svcDisplay} text-xl font-bold mt-0.5 ${
+                          isElectrical ? 'text-white' : 'text-[var(--svc-ink)]'
+                        }`}
                       >
                         {disc.title}
                       </h3>
-                      <p className="text-xs text-[var(--svc-ink-muted)] mt-0.5">
+                      <p
+                        className={`text-xs mt-0.5 ${
+                          isElectrical ? 'text-slate-300' : 'text-[var(--svc-ink-muted)]'
+                        }`}
+                      >
                         {disc.subtitle}
                       </p>
                     </div>
                   </button>
 
-                  {/* Flow-tree Sub-branches */}
+                  {/* Interior Routing / Switchboard Breakers */}
                   <div className="p-4 sm:p-5">
-                    <div className="relative pl-5 space-y-3">
-                      {/* Vertical Tree Rail */}
-                      <div
-                        aria-hidden="true"
-                        className="absolute left-1.5 top-3 bottom-3 w-0.5 rounded-full"
-                        style={{
-                          backgroundColor: branchActive ? disc.badgeBg : '#E2E8F0',
-                        }}
-                      />
+                    {isElectrical ? (
+                      /* ELECTRICAL SWITCHBOARD MCB LAYOUT */
+                      <div className="space-y-3">
+                        {/* Copper busbar header bar inside Electrical DB */}
+                        <div
+                          aria-hidden="true"
+                          className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-[10px] font-mono tracking-wider text-slate-300"
+                        >
+                          <span>MAIN BUSBAR · 415V 3-PH</span>
+                          <span className="flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                          </span>
+                        </div>
 
-                      {PROPERTY_OPTIONS.map((prop) => {
-                        const active = isTierActive(disc.key, prop.key)
-                        const isPlumbing = disc.key === 'plumbing'
+                        {PROPERTY_OPTIONS.map((prop) => {
+                          const active = isTierActive('electrical', prop.key)
+                          const info = ASSOCIATE_SPECIALISTS.electrical[prop.key]
 
-                        return (
-                          <div
-                            key={prop.key}
-                            data-tree-node={`${disc.key}-${prop.key}`}
-                            data-node-active={active ? 'true' : 'false'}
-                            className="relative"
-                          >
-                            {/* Horizontal branch elbow + dot */}
-                            <span
-                              aria-hidden="true"
-                              className="absolute -left-3.5 top-5 w-3.5 h-0.5"
-                              style={{
-                                backgroundColor: active ? disc.accent : '#CBD5E1',
-                              }}
-                            />
-                            <span
-                              aria-hidden="true"
-                              className="absolute -left-[17px] top-[15px] w-2.5 h-2.5 rounded-full border-2 border-white"
-                              style={{
-                                backgroundColor: active ? disc.accent : '#CBD5E1',
-                              }}
-                            />
-
-                            {/* Branch Card */}
+                          return (
                             <div
+                              key={prop.key}
+                              data-tree-node={`electrical-${prop.key}`}
+                              data-node-active={active ? 'true' : 'false'}
                               className={`rounded-xl border transition-all duration-200 ${
                                 active
-                                  ? 'bg-white shadow-sm'
-                                  : 'bg-[var(--svc-paper)]/80 opacity-60 border-[var(--svc-border)]'
+                                  ? 'bg-slate-800 border-amber-400 shadow-md'
+                                  : 'bg-slate-900/70 opacity-60 border-slate-700'
                               }`}
-                              style={{
-                                borderColor: active ? disc.accent : undefined,
-                              }}
                             >
                               <button
                                 type="button"
                                 onClick={() => {
-                                  if (selectedService !== 'all') {
-                                    setSelectedService(disc.key)
+                                  if (!isDisciplineActive('electrical')) {
+                                    toggleDiscipline('electrical')
                                   }
                                   setSelectedProperty(prop.key)
                                 }}
                                 aria-pressed={active}
                                 className="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--svc-focus)] rounded-t-xl"
-                                style={{
-                                  backgroundColor: active ? disc.tintBg : 'transparent',
-                                }}
                               >
-                                <span className="text-sm font-bold text-[var(--svc-ink)]">
-                                  {prop.label}
-                                </span>
-                                {active ? (
+                                <div className="flex items-center gap-2.5">
+                                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-700">
+                                    {prop.breakerCode}
+                                  </span>
+                                  <span className="text-sm font-bold text-white">{prop.label}</span>
+                                </div>
+                                {/* MCB Toggle Switch Graphic */}
+                                <span className="inline-flex items-center gap-2">
                                   <span
-                                    className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.1em] px-2 py-0.5 rounded-full text-white"
-                                    style={{ backgroundColor: disc.accent }}
+                                    className="w-2 h-2 rounded-full"
+                                    style={{
+                                      backgroundColor: active ? '#22C55E' : '#475569',
+                                      boxShadow: active ? '0 0 6px #22C55E' : undefined,
+                                    }}
+                                    aria-hidden="true"
+                                  />
+                                  <span
+                                    aria-hidden="true"
+                                    className={`inline-flex items-center w-9 h-5 rounded-full p-0.5 transition-colors ${
+                                      active ? 'bg-amber-500 justify-end' : 'bg-slate-700 justify-start'
+                                    }`}
                                   >
-                                    <TickIcon color="#FFFFFF" size={11} />
-                                    Selected
+                                    <span className="w-4 h-4 rounded-full bg-white shadow-sm" />
                                   </span>
-                                ) : (
-                                  <span className="text-[11px] font-medium text-[var(--svc-ink-muted)]">
-                                    Select
-                                  </span>
-                                )}
+                                </span>
                               </button>
 
-                              {/* Specialist / Team Content */}
-                              <div className="px-3.5 pb-3 pt-2 border-t border-[var(--svc-border)]/70 text-xs">
-                                {!isPlumbing ? (
-                                  (() => {
-                                    const info =
-                                      ASSOCIATE_SPECIALISTS[
-                                        disc.key as 'mechanical' | 'electrical'
-                                      ][prop.key]
-                                    return (
-                                      <div className="space-y-1">
-                                        <p className="font-bold text-[var(--svc-brand-navy)]">
-                                          {info.leadRole}
-                                        </p>
-                                        <p className="text-[var(--svc-ink-muted)] leading-relaxed">
-                                          {info.scopeSummary}
-                                        </p>
-                                      </div>
-                                    )
-                                  })()
-                                ) : (
-                                  <ul className="space-y-2">
-                                    {tierPeople[prop.key].map((person) => (
-                                      <li
-                                        key={person.name}
-                                        className="flex items-start gap-2.5 bg-[var(--svc-paper)] border border-[var(--svc-border)] rounded-lg px-2.5 py-2"
-                                      >
-                                        <span
-                                          aria-hidden="true"
-                                          className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5"
-                                          style={{
-                                            backgroundColor: active
-                                              ? disc.accent
-                                              : 'var(--svc-brand-navy)',
-                                            color: '#FFFFFF',
-                                          }}
-                                        >
-                                          {person.initials}
-                                        </span>
-                                        <div className="min-w-0">
-                                          <span className="block font-bold text-[var(--svc-ink)] leading-snug">
-                                            {person.name}
-                                          </span>
-                                          <span className="block text-[11px] font-medium text-[var(--svc-brand-blue)]">
-                                            {person.role}
-                                          </span>
-                                          <span className="block text-[11px] text-[var(--svc-ink-muted)] mt-0.5">
-                                            {person.specialty}
-                                          </span>
-                                        </div>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                )}
+                              <div className="px-3.5 pb-3 pt-2 border-t border-slate-700/80 text-xs">
+                                <p className="font-bold text-amber-300">{info.leadRole}</p>
+                                <p className="text-slate-300 leading-relaxed mt-0.5">
+                                  {info.scopeSummary}
+                                </p>
                               </div>
                             </div>
-                          </div>
-                        )
-                      })}
-                    </div>
+                          )
+                        })}
+                      </div>
+                    ) : (
+                      /* MECHANICAL DUCT RAIL / PLUMBING PIPE RAIL */
+                      <div className="relative pl-6 space-y-3">
+                        {/* Vertical Duct (rectangular) or Pipe (rounded) rail */}
+                        <div
+                          aria-hidden="true"
+                          className={`absolute left-1.5 top-3 bottom-3 ${
+                            isMechanical
+                              ? 'w-2 border-x bg-slate-100'
+                              : 'w-1.5 rounded-full'
+                          }`}
+                          style={{
+                            borderColor: isMechanical
+                              ? branchActive
+                                ? '#2F7FD1'
+                                : '#CBD5E1'
+                              : undefined,
+                            backgroundColor: isPlumbing
+                              ? branchActive
+                                ? 'rgba(21, 154, 122, 0.35)'
+                                : '#E2E8F0'
+                              : undefined,
+                          }}
+                        />
+
+                        {PROPERTY_OPTIONS.map((prop) => {
+                          const active = isTierActive(disc.key, prop.key)
+
+                          return (
+                            <div
+                              key={prop.key}
+                              data-tree-node={`${disc.key}-${prop.key}`}
+                              data-node-active={active ? 'true' : 'false'}
+                              className="relative"
+                            >
+                              {/* Branch Connector: Rectangular Damper Arm (Mechanical) or Pipe Tee + Valve Dot (Plumbing) */}
+                              {isMechanical ? (
+                                <>
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute -left-[18px] top-4 w-4 h-2.5 border-y bg-white"
+                                    style={{
+                                      borderColor: active ? '#2F7FD1' : '#CBD5E1',
+                                    }}
+                                  />
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute -left-[20px] top-[15px] w-2 h-3 rounded-sm"
+                                    style={{
+                                      backgroundColor: active ? '#2F7FD1' : '#CBD5E1',
+                                    }}
+                                  />
+                                </>
+                              ) : (
+                                <>
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute -left-[18px] top-[19px] w-4 h-1 rounded-full"
+                                    style={{
+                                      backgroundColor: active ? '#159A7A' : '#CBD5E1',
+                                    }}
+                                  />
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute -left-[22px] top-[14px] w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm"
+                                    style={{
+                                      backgroundColor: active ? '#159A7A' : '#CBD5E1',
+                                    }}
+                                  />
+                                </>
+                              )}
+
+                              <div
+                                className={`rounded-xl border transition-all duration-200 ${
+                                  active
+                                    ? 'bg-white shadow-sm'
+                                    : 'bg-[var(--svc-paper)]/85 opacity-60 border-[var(--svc-border)]'
+                                }`}
+                                style={{
+                                  borderColor: active ? disc.accent : undefined,
+                                }}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (!isDisciplineActive(disc.key)) {
+                                      toggleDiscipline(disc.key)
+                                    }
+                                    setSelectedProperty(prop.key)
+                                  }}
+                                  aria-pressed={active}
+                                  className="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--svc-focus)] rounded-t-xl"
+                                  style={{
+                                    backgroundColor: active ? disc.tintBg : 'transparent',
+                                  }}
+                                >
+                                  <span className="text-sm font-bold text-[var(--svc-ink)]">
+                                    {prop.label}
+                                  </span>
+                                  {active ? (
+                                    <span
+                                      className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.1em] px-2 py-0.5 rounded-full text-white"
+                                      style={{ backgroundColor: disc.accent }}
+                                    >
+                                      <TickIcon color="#FFFFFF" size={11} />
+                                      Selected
+                                    </span>
+                                  ) : (
+                                    <span className="text-[11px] font-medium text-[var(--svc-ink-muted)]">
+                                      Select
+                                    </span>
+                                  )}
+                                </button>
+
+                                <div className="px-3.5 pb-3 pt-2 border-t border-[var(--svc-border)]/70 text-xs">
+                                  {!isPlumbing ? (
+                                    (() => {
+                                      const info = ASSOCIATE_SPECIALISTS.mechanical[prop.key]
+                                      return (
+                                        <div className="space-y-1">
+                                          <p className="font-bold text-[var(--svc-brand-navy)]">
+                                            {info.leadRole}
+                                          </p>
+                                          <p className="text-[var(--svc-ink-muted)] leading-relaxed">
+                                            {info.scopeSummary}
+                                          </p>
+                                        </div>
+                                      )
+                                    })()
+                                  ) : (
+                                    <ul className="space-y-2">
+                                      {tierPeople[prop.key].map((person) => (
+                                        <li
+                                          key={person.name}
+                                          className="flex items-start gap-2.5 bg-[var(--svc-paper)] border border-[var(--svc-border)] rounded-lg px-2.5 py-2"
+                                        >
+                                          <span
+                                            aria-hidden="true"
+                                            className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5"
+                                            style={{
+                                              backgroundColor: active
+                                                ? disc.accent
+                                                : 'var(--svc-brand-navy)',
+                                              color: '#FFFFFF',
+                                            }}
+                                          >
+                                            {person.initials}
+                                          </span>
+                                          <div className="min-w-0">
+                                            <span className="block font-bold text-[var(--svc-ink)] leading-snug">
+                                              {person.name}
+                                            </span>
+                                            <span className="block text-[11px] font-medium text-[var(--svc-brand-blue)]">
+                                              {person.role}
+                                            </span>
+                                            <span className="block text-[11px] text-[var(--svc-ink-muted)] mt-0.5">
+                                              {person.specialty}
+                                            </span>
+                                          </div>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )}
                   </div>
                 </div>
               )
@@ -721,7 +998,7 @@ export function ServiceScopeTree() {
           <div className="text-sm text-[var(--svc-ink)]">
             Selected scope:{' '}
             <strong className="text-[var(--svc-brand-navy)]">
-              {activeServiceLabel} — {activePropertyLabel}
+              {activeScopeSummary} — {activePropertyLabel}
             </strong>
             . Ready to get this coordinated cleanly for your site?
           </div>
@@ -729,7 +1006,7 @@ export function ServiceScopeTree() {
             href="/contact"
             className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 bg-[var(--svc-brand-navy)] text-white text-sm font-semibold hover:bg-[var(--svc-brand-blue)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--svc-focus)] focus-visible:ring-offset-2 shrink-0"
           >
-            Discuss {activeServiceLabel} ({activePropertyLabel}) →
+            Discuss {activeScopeSummary} ({activePropertyLabel}) →
           </Link>
         </div>
       </div>
